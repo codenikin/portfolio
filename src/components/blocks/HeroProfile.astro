@@ -1,0 +1,690 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field'
+import type { HeroProfileBlock } from '../../lib/data'
+
+interface Props {
+  data: HeroProfileBlock
+}
+
+const { data } = Astro.props
+
+const {
+  name = 'MILINA',
+  role = 'Creative Developer',
+  profileImage = '/1.webp',
+  location = 'Kannur, India',
+  facebookUrl,
+  instagramUrl,
+  linkedinUrl,
+  githubUrl,
+} = data
+
+const instanceId = Math.random().toString(36).slice(2, 10)
+const outerTextId = `hero-text-outer-${instanceId}`
+const innerTextId = `hero-text-inner-${instanceId}`
+const gradientId = `hero-gradient-${instanceId}`
+---
+
+<section
+  data-hero-profile
+  class="portfolio-hero relative isolate min-h-[150svh] overflow-x-clip bg-[#090909] text-white"
+>
+  <!-- FIXED ZOOM TRAIL SVG -->
+  <svg
+    class="hero-zoom-trail pointer-events-none fixed inset-0 z-[30] invisible h-[100svh] w-full opacity-0"
+    viewBox="0 0 1000 1000"
+    preserveAspectRatio="none"
+  >
+    <path
+      class="zoom-trail-glow fill-none"
+      d="M 950 40 L 790 180 L 880 290 L 650 410 L 755 530 L 475 650 L 585 770 L 40 980"
+      stroke="#d7ff3f"
+      stroke-width="5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.15"
+      style="filter: blur(7px);"
+    />
+
+    <path
+      class="zoom-trail-path fill-none"
+      d="M 950 40 L 790 180 L 880 290 L 650 410 L 755 530 L 475 650 L 585 770 L 40 980"
+      stroke="#d7ff3f"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+
+  <!-- BACKGROUND -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(215,255,63,0.08),transparent_65%)]" />
+    <div class="hero-grain pointer-events-none absolute inset-0 opacity-[0.12]" />
+  </div>
+
+  <!-- HERO VIEWPORT STAGE -->
+  <div class="hero-stage relative isolate flex h-[100svh] w-full items-center justify-center overflow-visible">
+
+    <!-- BACKGROUND NAME -->
+    <div
+      class="hero-name-track pointer-events-none absolute left-0 top-[42%] z-0 flex w-max -translate-y-1/2 whitespace-nowrap"
+      aria-hidden="true"
+    >
+      <span
+        data-tina-field={tinaField(data, 'name')}
+        class="hero-name block whitespace-nowrap px-8 text-[clamp(120px,22vw,340px)] font-black uppercase leading-[0.9] tracking-[0.02em] text-white/[0.10] max-[640px]:text-[30vw]"
+      >
+        {name}
+      </span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="absolute left-0 right-0 top-0 z-40 mx-auto flex max-w-[1600px] items-center justify-between px-6 py-7 md:px-12 lg:px-20">
+      <a href="/" class="text-sm font-bold tracking-[0.25em]">
+        PORTFOLIO
+        <span class="text-[#D7FF3F]">.</span>
+      </a>
+
+      <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/50">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-[#D7FF3F]" />
+        Available for projects
+      </div>
+    </header>
+
+    <!-- PORTRAIT PIN WRAPPER -->
+    <div class="hero-portrait-pin relative z-10 flex aspect-square w-[min(88vw,680px)] items-center justify-center">
+      <div class="hero-portrait-stage relative flex h-full w-full origin-center items-center justify-center">
+
+        <!-- ORBIT RINGS -->
+        <div class="hero-orbit pointer-events-none absolute aspect-square w-[95%] origin-center rounded-full border border-white/[0.08]" />
+        <div class="hero-orbit-inner pointer-events-none absolute aspect-square w-[78%] origin-center rounded-full border border-dashed border-white/[0.12]" />
+
+        <!-- SVG DRAWING -->
+        <div class="hero-svg-wrap pointer-events-none absolute inset-0 z-20 origin-center">
+          <svg
+            class="hero-drawing h-full w-full overflow-visible"
+            viewBox="0 0 600 600"
+            preserveAspectRatio="xMidYMid meet"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <path
+                id={outerTextId}
+                d="M 300 48 A 252 252 0 1 1 299.9 48"
+              />
+
+              <path
+                id={innerTextId}
+                d="M 300 95 A 205 205 0 1 0 300.1 95"
+              />
+
+              <linearGradient
+                id={gradientId}
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0%" stop-color="#F1FF8B" />
+                <stop offset="50%" stop-color="#D7FF3F" />
+                <stop offset="100%" stop-color="#9EBE20" />
+              </linearGradient>
+            </defs>
+
+            <!-- ORBIT RINGS -->
+            <g class="orbit-ring">
+              <ellipse
+                cx="300"
+                cy="300"
+                rx="265"
+                ry="105"
+                transform="rotate(-28 300 300)"
+                stroke="#D7FF3F"
+                stroke-width="1.5"
+              />
+
+              <circle
+                cx="300"
+                cy="300"
+                r="250"
+                stroke="#D7FF3F"
+                stroke-opacity=".45"
+                stroke-width="1"
+              />
+
+              <circle
+                cx="300"
+                cy="300"
+                r="225"
+                stroke="white"
+                stroke-opacity=".15"
+                stroke-width="1"
+                stroke-dasharray="3 8"
+              />
+            </g>
+
+            <!-- CIRCULAR TEXT -->
+            <g class="orbit-type">
+              <text
+                fill="#D7FF3F"
+                font-size="17"
+                font-weight="700"
+                letter-spacing="5"
+              >
+                <textPath href={`#${outerTextId}`}>
+                  CREATIVE DEVELOPER • DESIGNER • CREATIVE DEVELOPER •
+                </textPath>
+              </text>
+
+              <text
+                fill="white"
+                font-size="10"
+                font-weight="500"
+                letter-spacing="4"
+                opacity=".75"
+              >
+                <textPath href={`#${innerTextId}`}>
+                  DIGITAL EXPERIENCE • MOTION DESIGN • DIGITAL EXPERIENCE •
+                </textPath>
+              </text>
+            </g>
+
+            <!-- CONTINUOUSLY DRAWN PATHS -->
+            <g class="orbit-drawing">
+              <path
+                class="draw-path fill-none"
+                d="M 65 330 C 15 160 180 20 320 60 C 465 100 550 235 500 380"
+                stroke={`url(#${gradientId})`}
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+
+              <path
+                class="draw-path fill-none"
+                d="M 105 465 C 195 555 380 565 485 440"
+                stroke="#D7FF3F"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+
+              <path
+                class="draw-path fill-none"
+                d="M 110 175 C 185 65 350 40 465 145"
+                stroke="#D7FF3F"
+                stroke-opacity=".6"
+                stroke-width="1"
+                stroke-linecap="round"
+              />
+
+              <path
+                class="draw-path fill-none"
+                d="M 45 285 C 100 240 120 215 155 190"
+                stroke="#D7FF3F"
+                stroke-width="1"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- ORBIT POINTS -->
+            <g class="orbit-points" fill="#D7FF3F">
+              <circle cx="65" cy="330" r="5" />
+              <circle cx="500" cy="380" r="4" />
+              <circle cx="320" cy="60" r="4" />
+              <circle cx="485" cy="440" r="4" />
+            </g>
+
+            <!-- CROSS DETAILS -->
+            <g class="orbit-cross" stroke="#D7FF3F" stroke-width="1.5">
+              <path d="M 65 150 H 85 M 75 140 V 160" />
+              <path d="M 510 420 H 530 M 520 410 V 430" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- CENTER PORTRAIT -->
+        <div
+          data-tina-field={tinaField(data, 'profileImage')}
+          class="hero-image-wrap relative z-10 aspect-[4/5] w-[58%] max-w-[390px] origin-center overflow-hidden rounded-[48%_48%_5%_5%] border border-white/10 bg-[#171717] shadow-[0_30px_100px_rgba(0,0,0,0.5)]"
+        >
+          <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+          <img
+            src={profileImage}
+            alt={`${name} - ${role}`}
+            class="hero-image block h-full grayscale hover:grayscale-0 w-full object-cover object-center"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <!-- SPECIALITY TAG -->
+        <div class="hero-tag absolute right-0 top-[22%] z-30 rounded-full border border-white/10 bg-[#151515]/90 px-4 py-3 backdrop-blur-md">
+          <span class="text-[9px] uppercase tracking-[0.2em] text-white/50">
+            Speciality
+          </span>
+
+          <p
+            data-tina-field={tinaField(data, 'role')}
+            class="mt-1 text-xs font-medium"
+          >
+            {role}
+          </p>
+        </div>
+
+        <!-- LOCATION TAG -->
+        <div class="hero-tag absolute bottom-[15%] left-0 z-30 rounded-full border border-white/10 bg-[#151515]/90 px-4 py-3 backdrop-blur-md">
+          <span class="text-[9px] uppercase tracking-[0.2em] text-white/50">
+            Based in
+          </span>
+
+          <p
+            data-tina-field={tinaField(data, 'location')}
+            class="mt-1 text-xs font-medium"
+          >
+            {location}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCROLL INDICATOR -->
+    <div class="hero-scroll absolute bottom-8 right-6 z-40 flex items-center gap-4 md:right-12 lg:right-20">
+      <span class="text-[9px] uppercase tracking-[0.25em] text-white/35">
+        Scroll to explore
+      </span>
+
+      <span class="relative h-10 w-px overflow-hidden bg-white/15">
+        <span class="hero-scroll-line absolute left-0 top-0 h-full w-full origin-top bg-[#D7FF3F]" />
+      </span>
+    </div>
+
+    <!-- BOTTOM ROLE LABEL -->
+    <div class="absolute bottom-8 left-6 z-40 text-[9px] uppercase tracking-[0.25em] text-white/35 md:left-12 lg:left-20">
+      <span data-tina-field={tinaField(data, 'name')}>{name}</span>
+      /
+      <span data-tina-field={tinaField(data, 'role')}>{role}</span>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA LINKS -->
+  <div class="hero-socials absolute bottom-[2%] left-1/2 z-30 mt-8 flex -translate-x-1/2 items-center gap-3">
+
+    <!-- FACEBOOK -->
+    {facebookUrl && (
+      <a
+        data-tina-field={tinaField(data, 'facebookUrl')}
+        href={facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        class="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D7FF3F] hover:bg-[#D7FF3F] hover:text-black"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+          <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.8-.1-1.6-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.8V21h3.2Z" />
+        </svg>
+      </a>
+    )}
+
+    <!-- INSTAGRAM -->
+    {instagramUrl && (
+      <a
+        data-tina-field={tinaField(data, 'instagramUrl')}
+        href={instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        class="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D7FF3F] hover:bg-[#D7FF3F] hover:text-black"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    )}
+
+    <!-- LINKEDIN -->
+    {linkedinUrl && (
+      <a
+        data-tina-field={tinaField(data, 'linkedinUrl')}
+        href={linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        class="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D7FF3F] hover:bg-[#D7FF3F] hover:text-black"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+          <path d="M5.2 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM3.6 8.5h3.2v12H3.6v-12Zm5.2 0h3.1v1.6h.1a3.4 3.4 0 0 1 3.1-1.9c3.3 0 3.9 2.2 3.9 5v7.3h-3.2V14c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2v6.6H8.8v-12Z" />
+        </svg>
+      </a>
+    )}
+
+    <!-- GITHUB -->
+    {githubUrl && (
+      <a
+        data-tina-field={tinaField(data, 'githubUrl')}
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        class="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D7FF3F] hover:bg-[#D7FF3F] hover:text-black"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.52 1.03 1.52 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.57 9.57 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+        </svg>
+      </a>
+    )}
+  </div>
+</section>
+
+
+<script>
+  import gsap from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  function initHeroProfile(section: HTMLElement) {
+    const mm = gsap.matchMedia()
+
+    mm.add(
+      {
+        motion: '(prefers-reduced-motion: no-preference)',
+        reduce: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const conditions = context.conditions as {
+          motion: boolean
+          reduce: boolean
+        }
+
+        const imageWrap = section.querySelector('.hero-image-wrap')
+        const imageElement = section.querySelector('.hero-image')
+        const svgWrap = section.querySelector('.hero-svg-wrap')
+        const portraitPin = section.querySelector('.hero-portrait-pin')
+        const portraitStage = section.querySelector('.hero-portrait-stage')
+        const orbitType = section.querySelector('.orbit-type')
+        const orbitRing = section.querySelector('.orbit-ring')
+        const orbitPoints = section.querySelector('.orbit-points')
+        const orbitCross = section.querySelector('.orbit-cross')
+        const nameTrack = section.querySelector('.hero-name-track')
+        const scrollLine = section.querySelector('.hero-scroll-line')
+        const orbit = section.querySelector('.hero-orbit')
+        const orbitInner = section.querySelector('.hero-orbit-inner')
+        const drawingElements = section.querySelectorAll<SVGGeometryElement>('.draw-path')
+        const trail = section.querySelector('.hero-zoom-trail')
+        const trailPaths = section.querySelectorAll<SVGPathElement>(
+          '.zoom-trail-path, .zoom-trail-glow'
+        )
+
+        if (
+          !imageWrap ||
+          !imageElement ||
+          !svgWrap ||
+          !portraitPin ||
+          !portraitStage ||
+          !nameTrack ||
+          !scrollLine ||
+          !orbit ||
+          !orbitInner ||
+          !trail ||
+          trailPaths.length === 0
+        ) {
+          return
+        }
+
+        const trailElement = trail as SVGSVGElement
+
+        if (conditions.reduce) {
+          gsap.set(
+            section.querySelectorAll(
+              '.hero-image-wrap, .hero-svg-wrap, .hero-portrait-stage, .hero-name-track, .hero-scroll'
+            ),
+            { clearProps: 'all' }
+          )
+
+          drawingElements.forEach((element) => {
+            element.style.strokeDasharray = 'none'
+            element.style.strokeDashoffset = '0'
+          })
+
+          trailPaths.forEach((path) => {
+            path.style.strokeDasharray = 'none'
+            path.style.strokeDashoffset = '0'
+          })
+
+          gsap.set(trailElement, { clearProps: 'all' })
+          return
+        }
+
+        if (!conditions.motion) return
+
+        drawingElements.forEach((element) => {
+          try {
+            const length = element.getTotalLength()
+            gsap.set(element, {
+              strokeDasharray: length,
+              strokeDashoffset: length,
+            })
+          } catch {
+            // Ignore unsupported SVG geometry.
+          }
+        })
+
+        // Continuous SVG drawing animation.
+        const svgDrawTimeline = gsap.timeline({
+          repeat: -1,
+          yoyo: true,
+        })
+
+        svgDrawTimeline.to(drawingElements, {
+          strokeDashoffset: 0,
+          duration: 3,
+          stagger: 0.3,
+          ease: 'power1.inOut',
+        })
+
+        // Increase SVG drawing speed while the user scrolls quickly.
+        let speedReset: gsap.core.Tween | null = null
+        let speedTween: gsap.core.Tween | null = null
+
+        const speedTrigger = ScrollTrigger.create({
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          onUpdate: (self) => {
+            const velocity = Math.abs(self.getVelocity())
+            const speed = gsap.utils.clamp(1, 5, 1 + velocity / 700)
+
+            speedTween?.kill()
+            svgDrawTimeline.timeScale(speed)
+
+            speedReset?.kill()
+            speedReset = gsap.delayedCall(0.2, () => {
+              speedTween = gsap.to(svgDrawTimeline, {
+                timeScale: 1,
+                duration: 0.7,
+                ease: 'power2.out',
+                overwrite: true,
+              })
+            })
+          },
+        })
+
+        // Background name moves horizontally with page scroll.
+        const nameAnimation = gsap.fromTo(
+          nameTrack,
+          { xPercent: 16 },
+          {
+            xPercent: -50,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 1,
+              invalidateOnRefresh: true,
+            },
+          }
+        )
+
+        // Pin and zoom the portrait during the opening part of the section.
+        const portraitTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => `+=${window.innerHeight * 0.3}`,
+            pin: portraitPin,
+            pinSpacing: false,
+            scrub: 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        })
+
+        portraitTimeline.to(portraitStage, {
+          scale: 1.3,
+          duration: 1,
+          ease: 'none',
+        })
+
+        // Initial animation states.
+        gsap.set(imageWrap, {
+          autoAlpha: 0,
+          y: 35,
+          rotateY: -12,
+          transformOrigin: 'center center',
+        })
+
+        gsap.set(imageElement, {
+          scale: 1.15,
+          transformOrigin: 'center center',
+        })
+
+        gsap.set(svgWrap, {
+          autoAlpha: 1,
+          scale: 0.85,
+          rotateX: 12,
+          rotateY: -12,
+          transformPerspective: 1000,
+          transformOrigin: 'center center',
+        })
+
+        gsap.set([orbitType, orbitRing, orbitPoints, orbitCross], {
+          autoAlpha: 0,
+        })
+
+        gsap.set(scrollLine, {
+          scaleY: 0,
+          transformOrigin: 'top',
+        })
+
+        // Entrance animation.
+        const entrance = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+        })
+
+        entrance.to(
+          imageWrap,
+          {
+            autoAlpha: 1,
+            y: 0,
+            rotateY: 0,
+            duration: 1.4,
+          },
+          0
+        )
+
+        entrance.to(
+          imageElement,
+          {
+            scale: 1,
+            duration: 1.6,
+            ease: 'power2.out',
+          },
+          0
+        )
+
+        entrance.to(
+          svgWrap,
+          {
+            scale: 1,
+            rotateX: 0,
+            rotateY: 0,
+            duration: 1.4,
+          },
+          0.35
+        )
+
+        entrance.to(orbitRing, { autoAlpha: 1, duration: 0.9 }, 0.5)
+        entrance.to(orbitType, { autoAlpha: 1, duration: 1 }, 0.8)
+        entrance.to(orbitPoints, { autoAlpha: 1, duration: 0.7 }, 1.1)
+        entrance.to(orbitCross, { autoAlpha: 1, duration: 0.7 }, 1.2)
+        entrance.to(scrollLine, { scaleY: 1, duration: 0.8 }, 1.5)
+
+        // Slow counter-rotating orbit rings.
+        const orbitRotation = gsap.to(orbit, {
+          rotation: 360,
+          duration: 90,
+          repeat: -1,
+          ease: 'none',
+        })
+
+        const innerOrbitRotation = gsap.to(orbitInner, {
+          rotation: -360,
+          duration: 70,
+          repeat: -1,
+          ease: 'none',
+        })
+
+        // Clean up all animations and ScrollTriggers on teardown.
+        return () => {
+          entrance.kill()
+          svgDrawTimeline.kill()
+          speedTrigger.kill()
+          speedReset?.kill()
+          speedTween?.kill()
+          nameAnimation.scrollTrigger?.kill()
+          nameAnimation.kill()
+          portraitTimeline.scrollTrigger?.kill()
+          portraitTimeline.kill()
+          orbitRotation.kill()
+          innerOrbitRotation.kill()
+        }
+      }
+    )
+
+    return () => mm.revert()
+  }
+
+  function mountHeroProfiles() {
+    document.querySelectorAll<HTMLElement>('[data-hero-profile]').forEach((section) => {
+      if (section.dataset.gsapInitialized === 'true') return
+      section.dataset.gsapInitialized = 'true'
+      const cleanup = initHeroProfile(section)
+      ;(section as HTMLElement & { __heroCleanup?: () => void }).__heroCleanup = cleanup
+    })
+  }
+
+  mountHeroProfiles()
+
+  // Supports Astro view transitions / client-side navigation.
+  document.addEventListener('astro:page-load', mountHeroProfiles)
+  document.addEventListener('astro:before-swap', () => {
+    document.querySelectorAll<HTMLElement>('[data-hero-profile]').forEach((section) => {
+      const element = section as HTMLElement & { __heroCleanup?: () => void }
+      element.__heroCleanup?.()
+      delete element.__heroCleanup
+      delete section.dataset.gsapInitialized
+    })
+  })
+</script>

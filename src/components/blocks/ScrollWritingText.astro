@@ -1,0 +1,200 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { ScrollWritingBlock } from '../../lib/data';
+
+type Props = {
+  data: ScrollWritingBlock;
+};
+
+const { data } = Astro.props;
+
+const text =
+  data.text ||
+  'Every journey begins with a dream. A place where nature, silence and beauty come together. Discover a world where every moment becomes a beautiful memory.';
+
+const eyebrow = data.eyebrow || 'Discover our philosophy';
+const footerText = data.footerText || 'KEEP SCROLLING TO DISCOVER';
+---
+
+<section
+  data-scroll-writing
+  class="relative flex min-h-screen items-center overflow-hidden bg-[#090909] px-6 text-[#F6F3EC] md:px-20"
+>
+  <!-- SVG DRAW ANIMATION -->
+  <div
+    class="pointer-events-none absolute z-0 w-[120%] max-w-none left-[-13%] top-[50%] -translate-y-[40%] max-md:top-[65%] max-md:-translate-y-[40%]"
+  >
+    <svg
+      class="block h-auto w-full"
+      viewBox="0 0 1066.0677 620.42389"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g transform="translate(-134.2647,-380.58531)">
+        <path
+          data-writing-path
+          d="M 1170,410.91781 C 1148.7726,547.25753 1105.8466,653.21917 1041.2219,728.80273 940.11409,834.82102 846.91266,855.59099 729.84651,854.6548 583.06218,851.86413 448.24551,798.01985 276.34516,865.5041 217.39721,886.09588 164.5972,970.67671 164.5972,970.67671 v 0"
+          fill="none"
+          stroke="#00c500"
+          stroke-width="60.665"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </svg>
+  </div>
+
+  <!-- TEXT CONTENT -->
+  <div class="relative z-10 mx-auto w-full max-w-6xl">
+    <span
+      data-tina-field={tinaField(data, 'eyebrow')}
+      class="mb-10 block text-xs uppercase tracking-[0.35em] text-[#D4B88C]"
+    >
+      {eyebrow}
+    </span>
+
+    <p
+      data-writing-text
+      data-tina-field={tinaField(data, 'text')}
+      aria-label={text}
+      class="text-4xl font-medium leading-[1.35] tracking-normal md:text-6xl lg:text-7xl"
+    >
+      {text}
+    </p>
+
+    <p
+      data-tina-field={tinaField(data, 'footerText')}
+      class="mt-14 text-xs tracking-[0.2em] text-black md:text-[#D4B88C]"
+    >
+      {footerText}
+    </p>
+  </div>
+</section>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import SplitType from "split-type";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let animationContext: gsap.Context | undefined;
+  let splitInstance: SplitType | undefined;
+
+  function initScrollWriting() {
+    animationContext?.revert();
+    splitInstance?.revert();
+
+    animationContext = undefined;
+    splitInstance = undefined;
+
+    const section = document.querySelector<HTMLElement>(
+      "[data-scroll-writing]"
+    );
+
+    if (!section) return;
+
+    const textElement = section.querySelector<HTMLElement>(
+      "[data-writing-text]"
+    );
+
+    const path = section.querySelector<SVGPathElement>(
+      "[data-writing-path]"
+    );
+
+    if (!textElement || !path) return;
+
+    // Split text into words and characters
+    splitInstance = new SplitType(textElement, {
+      types: "words,chars",
+      tagName: "span",
+    });
+
+    animationContext = gsap.context(() => {
+      const characters =
+        textElement.querySelectorAll<HTMLElement>(".char");
+
+      const pathLength = path.getTotalLength();
+
+      const staggerEach = 0.025;
+      const characterDuration = 0.5;
+
+      const revealDuration =
+        characterDuration +
+        (characters.length - 1) * staggerEach;
+
+      // Initial states
+      gsap.set(characters, {
+        opacity: 0.12,
+        display: "inline-block",
+      });
+
+      gsap.set(path, {
+        strokeDasharray: pathLength,
+        strokeDashoffset: pathLength,
+      });
+
+      // Scroll-driven timeline
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "+=220%",
+          pin: true,
+          pinSpacing: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      // Character reveal
+      timeline.to(
+        characters,
+        {
+          opacity: 1,
+          duration: characterDuration,
+          stagger: {
+            each: staggerEach,
+          },
+          ease: "none",
+        },
+        0
+      );
+
+      // SVG drawing animation
+      timeline.to(
+        path,
+        {
+          strokeDashoffset: 0,
+          duration: revealDuration,
+          ease: "none",
+        },
+        0
+      );
+
+    }, section);
+
+    ScrollTrigger.refresh();
+  }
+
+  function cleanupScrollWriting() {
+    animationContext?.revert();
+    animationContext = undefined;
+
+    splitInstance?.revert();
+    splitInstance = undefined;
+  }
+
+  // Initial page load
+  initScrollWriting();
+
+  // Astro View Transitions support
+  document.addEventListener("astro:before-swap", cleanupScrollWriting);
+
+  document.addEventListener("astro:page-load", () => {
+    initScrollWriting();
+  });
+</script>
+

@@ -1,0 +1,236 @@
+
+---
+import { Icon } from 'astro-icon/components'
+import { tinaField } from '@tinacms/astro/tina-field'
+import type { CmsConfig } from '../lib/data'
+
+interface Props {
+  config?: CmsConfig | null
+}
+
+const { config } = Astro.props
+
+const nav = (config?.nav ?? []).filter(
+  (item) => item !== null
+)
+
+const getIcon = (title: string) => {
+  const value = title.toLowerCase()
+
+  if (value.includes('home')) return 'tabler:home'
+  if (value.includes('about')) return 'tabler:user'
+  if (value.includes('cv') || value.includes('resume')) return 'tabler:file-text'
+  if (value.includes('project') || value.includes('work')) return 'tabler:code'
+  if (value.includes('blog') || value.includes('article')) return 'tabler:book'
+  if (value.includes('contact')) return 'tabler:mail'
+  if (value.includes('service')) return 'tabler:layers'
+
+  return 'tabler:link'
+}
+---
+
+{nav.length > 0 && (
+  <nav class="bottom-navbar" aria-label="Main navigation">
+    <div class="bottom-navbar-inner">
+      {nav.map((item) => (
+        <a
+          href={item.link}
+          class="bottom-nav-item"
+          data-nav-link
+          data-tina-field={tinaField(item, 'title')}
+          aria-label={item.title}
+        >
+          <span class="nav-icon">
+            <Icon name={getIcon(item.title)} />
+          </span>
+
+          <span class="nav-label">{item.title}</span>
+
+          <span class="nav-indicator"></span>
+        </a>
+      ))}
+    </div>
+  </nav>
+)}
+
+<style>
+  .bottom-navbar {
+    position: fixed;
+    z-index: 100;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+
+    width: min(540px, calc(100% - 32px));
+    padding: 10px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
+
+    background: rgba(25, 25, 27, 0.76);
+
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+    box-shadow:
+      0 15px 45px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .bottom-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 5px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bottom-navbar-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bottom-nav-item {
+    position: relative;
+
+    flex: 1 0 0;
+    min-width: 55px;
+    min-height: 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-icon :global(svg) {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.7;
+  }
+
+  .nav-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-indicator {
+    position: absolute;
+    bottom: -6px;
+
+    width: 22px;
+    height: 3px;
+
+    border-radius: 20px;
+    background: #D7FF3F;
+
+    box-shadow: 0 0 12px rgba(215, 255, 63, 0.65);
+
+    opacity: 0;
+    transform: scaleX(0.5);
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .bottom-nav-item.active {
+    color: #D7FF3F;
+  }
+
+  .bottom-nav-item.active .nav-indicator {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    .bottom-nav-item:hover {
+      color: #D7FF3F;
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .bottom-navbar {
+      width: calc(100% - 24px);
+      padding: 8px 5px;
+      border-radius: 23px;
+    }
+
+    .bottom-nav-item {
+      min-width: 48px;
+      min-height: 56px;
+      gap: 5px;
+    }
+
+    .nav-icon :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-label {
+      font-size: 9px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bottom-nav-item,
+    .nav-indicator {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const updateActiveLink = () => {
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      '[data-nav-link]'
+    )
+
+    const currentUrl = new URL(window.location.href)
+
+    links.forEach((link) => {
+      const targetUrl = new URL(link.href, window.location.origin)
+
+      const isActive =
+        targetUrl.pathname === currentUrl.pathname &&
+        targetUrl.hash === currentUrl.hash
+
+      link.classList.toggle('active', isActive)
+
+      if (isActive) {
+        link.setAttribute('aria-current', 'page')
+      } else {
+        link.removeAttribute('aria-current')
+      }
+    })
+  }
+
+  updateActiveLink()
+
+  document.addEventListener('astro:page-load', updateActiveLink)
+  window.addEventListener('hashchange', updateActiveLink)
+</script>

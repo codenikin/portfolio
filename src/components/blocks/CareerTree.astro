@@ -1,0 +1,538 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field'
+import type { CareerTreeBlock } from '../../lib/data'
+
+interface Props {
+  data: CareerTreeBlock
+}
+const { data } = Astro.props
+const journeyItems = (data.journeyItems ?? []).filter(
+  (item): item is NonNullable<typeof item> => item !== null
+)
+const eyebrow = data.eyebrow || 'MY JOURNEY'
+const titleLine1 = data.titleLine1 || 'From learning'
+const titleAccent = data.titleAccent || 'to creating.'
+const description = data.description || ''
+const endingText = data.endingText || 'THE JOURNEY CONTINUES'
+---
+<section
+  data-career-tree
+  class="relative overflow-hidden bg-[#090909] px-6 py-28 text-white md:px-12 md:py-36"
+>
+  <!-- Heading -->
+  <div class="mx-auto mb-24 max-w-3xl text-center md:mb-32">
+    <span
+      class="mb-6 block text-xs tracking-[0.3em] text-lime-300"
+      data-tina-field={tinaField(data, 'eyebrow')}
+    >
+      {eyebrow}
+    </span>
+
+    <h2 class="text-5xl leading-[1.05] tracking-tight md:text-7xl">
+      <span data-tina-field={tinaField(data, 'titleLine1')}>
+        {titleLine1}
+      </span>
+      <br />
+      <span
+        class="font-serif italic text-lime-300"
+        data-tina-field={tinaField(data, 'titleAccent')}
+      >
+        {titleAccent}
+      </span>
+    </h2>
+
+    <p
+      class="mx-auto mt-7 max-w-lg text-sm leading-8 text-white/55 md:text-base"
+      data-tina-field={tinaField(data, 'description')}
+    >
+      {description}
+    </p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="journey-timeline relative mx-auto max-w-6xl">
+
+    <!-- 3D Orbital Graphic -->
+    <div
+      class="journey-orbit pointer-events-none absolute left-1/2 top-1/2 z-0 h-[1100px] w-[1100px] -translate-x-1/2 -translate-y-1/2 md:h-[1500px] md:w-[1500px]"
+    >
+      <svg
+        viewBox="0 0 1200 1200"
+        class="h-full w-full overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="journeyGlow">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.13" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="600" cy="600" r="400" fill="url(#journeyGlow)" />
+
+        <!-- OUTER ORBITAL SYSTEM -->
+        <g class="journey-orbit-outer">
+          <ellipse cx="600" cy="600" rx="550" ry="180" stroke="white" stroke-opacity=".18" />
+          <ellipse cx="600" cy="600" rx="550" ry="180" transform="rotate(15 600 600)" stroke="white" stroke-opacity=".12" />
+          <ellipse cx="600" cy="600" rx="550" ry="180" transform="rotate(30 600 600)" stroke="white" stroke-opacity=".16" />
+          <ellipse cx="600" cy="600" rx="550" ry="180" transform="rotate(45 600 600)" stroke="white" stroke-opacity=".12" />
+          <ellipse cx="600" cy="600" rx="550" ry="180" transform="rotate(60 600 600)" stroke="white" stroke-opacity=".17" />
+          <ellipse cx="600" cy="600" rx="550" ry="180" transform="rotate(75 600 600)" stroke="white" stroke-opacity=".12" />
+
+          <circle cx="600" cy="600" r="540" stroke="white" stroke-opacity=".12" />
+          <circle cx="600" cy="600" r="510" stroke="white" stroke-opacity=".08" stroke-dasharray="4 12" />
+          <circle cx="600" cy="600" r="580" stroke="white" stroke-opacity=".08" />
+        </g>
+
+        <!-- INTERSECTING ORBITAL RINGS -->
+        <g class="journey-orbit-middle">
+          <ellipse cx="600" cy="600" rx="430" ry="250" stroke="white" stroke-opacity=".22" />
+          <ellipse cx="600" cy="600" rx="430" ry="250" transform="rotate(30 600 600)" stroke="white" stroke-opacity=".18" />
+          <ellipse cx="600" cy="600" rx="430" ry="250" transform="rotate(60 600 600)" stroke="white" stroke-opacity=".15" />
+          <ellipse cx="600" cy="600" rx="430" ry="250" transform="rotate(90 600 600)" stroke="white" stroke-opacity=".18" />
+          <ellipse cx="600" cy="600" rx="430" ry="250" transform="rotate(120 600 600)" stroke="white" stroke-opacity=".15" />
+          <ellipse cx="600" cy="600" rx="430" ry="250" transform="rotate(150 600 600)" stroke="white" stroke-opacity=".18" />
+
+          <ellipse cx="600" cy="600" rx="350" ry="350" stroke="white" stroke-opacity=".10" />
+          <ellipse cx="600" cy="600" rx="300" ry="420" stroke="white" stroke-opacity=".13" />
+        </g>
+
+        <!-- RADIAL GEOMETRIC LINES -->
+        <g class="journey-orbit-lines" stroke="white" stroke-opacity=".14" stroke-width="1">
+          {
+            Array.from({ length: 36 }, (_, i) => (
+              <line
+                x1="600"
+                y1="600"
+                x2={600 + 555 * Math.cos((i * 10 * Math.PI) / 180)}
+                y2={600 + 555 * Math.sin((i * 10 * Math.PI) / 180)}
+              />
+            ))
+          }
+        </g>
+
+        <!-- INNER GEOMETRIC SYSTEM -->
+        <g class="journey-orbit-inner">
+          <circle cx="600" cy="600" r="250" stroke="white" stroke-opacity=".25" />
+          <circle cx="600" cy="600" r="220" stroke="white" stroke-opacity=".14" />
+          <circle cx="600" cy="600" r="190" stroke="white" stroke-opacity=".18" stroke-dasharray="5 9" />
+          <circle cx="600" cy="600" r="150" stroke="white" stroke-opacity=".18" />
+
+          <ellipse cx="600" cy="600" rx="250" ry="100" stroke="white" stroke-opacity=".2" />
+          <ellipse cx="600" cy="600" rx="250" ry="100" transform="rotate(45 600 600)" stroke="white" stroke-opacity=".2" />
+          <ellipse cx="600" cy="600" rx="250" ry="100" transform="rotate(90 600 600)" stroke="white" stroke-opacity=".2" />
+          <ellipse cx="600" cy="600" rx="250" ry="100" transform="rotate(135 600 600)" stroke="white" stroke-opacity=".2" />
+        </g>
+
+        <!-- SMALL ORBITING DETAILS -->
+        <g class="journey-orbit-particles">
+          {
+            Array.from({ length: 24 }, (_, i) => {
+              const angle = (i * 15 * Math.PI) / 180
+              const radius = i % 2 === 0 ? 460 : 340
+
+              return (
+                <circle
+                  cx={600 + radius * Math.cos(angle)}
+                  cy={600 + radius * Math.sin(angle)}
+                  r={i % 3 === 0 ? 5 : 2.5}
+                  fill="white"
+                  fill-opacity=".65"
+                />
+              )
+            })
+          }
+        </g>
+
+        <!-- CENTRAL CORE -->
+        <g class="journey-orbit-core">
+          <circle cx="600" cy="600" r="85" stroke="white" stroke-opacity=".3" />
+          <circle cx="600" cy="600" r="65" stroke="white" stroke-opacity=".2" stroke-dasharray="3 6" />
+          <circle cx="600" cy="600" r="35" stroke="white" stroke-opacity=".35" />
+          <circle cx="600" cy="600" r="5" fill="white" fill-opacity=".8" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Desktop central trunk background -->
+    <div class="absolute bottom-0 left-1/2 top-0 hidden w-[3px] -translate-x-1/2 rounded-full bg-lime-300/20 md:block"></div>
+
+    <!-- Mobile trunk background -->
+    <div class="absolute bottom-0 left-[10px] top-0 w-[2px] rounded-full bg-lime-300/20 md:hidden"></div>
+
+    <!-- Mobile animated SVG trunk -->
+    <svg
+      class="journey-mobile-svg pointer-events-none absolute left-[10px] top-0 z-[1] h-full w-[2px] md:hidden"
+      preserveAspectRatio="none"
+      viewBox="0 0 2 1000"
+      aria-hidden="true"
+    >
+      <path
+        class="journey-mobile-path"
+        d="M1 0 V1000"
+        fill="none"
+        stroke="#a3e635"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <!-- Journey milestones -->
+    <div data-tina-field={tinaField(data, 'journeyItems')}>
+      {
+        journeyItems.map((item) => {
+          const isLeft = item.side === 'left'
+
+          return (
+            <article
+              data-side={item.side || (isLeft ? 'left' : 'right')}
+              class="journey-row relative grid grid-cols-[28px_minmax(0,1fr)] items-start gap-x-3 py-8 md:min-h-[320px] md:grid-cols-[1fr_120px_1fr] md:items-center md:gap-x-0 md:py-0"
+            >
+              <!-- SVG tree drawing -->
+              <svg
+                viewBox="0 0 600 320"
+                preserveAspectRatio="none"
+                class="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible md:block"
+                aria-hidden="true"
+              >
+                <!-- Trunk: top to year marker -->
+                <path
+                  class="journey-trunk-top"
+                  d="M300 0 L300 160"
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+
+                <!-- Branch -->
+                <path
+                  class="journey-branch-path"
+                  d={
+                    isLeft
+                      ? 'M300 160 C240 160 250 95 170 95 C110 95 100 160 0 160'
+                      : 'M300 160 C360 160 350 95 430 95 C490 95 500 160 600 160'
+                  }
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+
+                <!-- Trunk: year marker to next milestone -->
+                <path
+                  class="journey-trunk-bottom"
+                  d="M300 160 L300 320"
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <!-- Milestone card -->
+              <div
+                class:list={[
+                  'journey-card relative z-10 mt-8 w-full min-w-0 max-w-[420px] rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-7 md:mt-0 md:p-9',
+                  isLeft
+                    ? 'col-start-2 md:col-start-1 md:justify-self-end'
+                    : 'col-start-2 md:col-start-3 md:justify-self-start',
+                ]}
+              >
+                <span class="mb-5 block text-[10px] tracking-[0.25em] text-lime-300">
+                  {item.category}
+                </span>
+
+                <h3 class="mb-3 text-xl leading-tight sm:text-2xl md:mb-4 md:text-3xl">
+                  {item.title}
+                </h3>
+
+                <p class="text-[13px] leading-7 text-white/55 sm:text-sm">
+                  {item.description}
+                </p>
+              </div>
+
+              <!-- Year marker -->
+              <div class="journey-center absolute left-[10px] top-8 z-20 flex -translate-x-1/2 items-center md:relative md:left-auto md:top-auto md:col-start-2 md:row-start-1 md:translate-x-0 md:flex-col md:gap-4">
+                <span class="journey-marker grid size-6 shrink-0 place-items-center rounded-full border-2 border-lime-300 bg-[#090909] shadow-[0_0_20px_rgba(163,230,53,0.2)] transition-all duration-300 md:size-7">
+                  <span class="size-2 rounded-full bg-lime-300"></span>
+                </span>
+
+                <span class="journey-year absolute left-8 top-1 whitespace-nowrap text-[10px] font-semibold tracking-[0.18em] text-lime-300 sm:text-xs md:static md:top-auto">
+                  {item.year}
+                </span>
+              </div>
+            </article>
+          )
+        })
+      }
+    </div>
+  </div>
+
+  <!-- Ending -->
+  <div class="mt-16 text-center">
+    <span class="inline-block size-3 rounded-full bg-lime-300 shadow-[0_0_25px_rgba(163,230,53,0.5)]"></span>
+
+    <p
+      class="mt-5 text-xs tracking-[0.25em] text-white/40"
+      data-tina-field={tinaField(data, 'endingText')}
+    >
+      {endingText}
+    </p>
+  </div>
+</section>
+
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const orbitAnimations: [string, number, number][] = [
+    [".journey-orbit-outer", 180, 120],
+    [".journey-orbit-middle", -120, 90],
+    [".journey-orbit-inner", 360, 65],
+    [".journey-orbit-lines", -360, 150],
+    [".journey-orbit-particles", 360, 80],
+    [".journey-orbit-core", -360, 45],
+  ];
+
+  let contexts: gsap.Context[] = [];
+
+  function initCareerTree() {
+    // Remove previous animations before reinitializing.
+    contexts.forEach((ctx) => ctx.revert());
+    contexts = [];
+
+    const sections = document.querySelectorAll<HTMLElement>(
+      "[data-career-tree]"
+    );
+
+    sections.forEach((section) => {
+      const ctx = gsap.context(() => {
+        const timelineElement = section.querySelector<HTMLElement>(
+          ".journey-timeline"
+        );
+
+        if (!timelineElement) return;
+
+        const rows = gsap.utils.toArray<HTMLElement>(
+          ".journey-row",
+          timelineElement
+        );
+
+        const mobilePath = section.querySelector<SVGPathElement>(
+          ".journey-mobile-path"
+        );
+
+        // Main desktop milestone timeline.
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: timelineElement,
+            start: "top 75%",
+            end: "bottom 55%",
+            scrub: 1.5,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Prepare mobile path.
+        if (mobilePath) {
+          const length = mobilePath.getTotalLength();
+
+          gsap.set(mobilePath, {
+            strokeDasharray: length,
+            strokeDashoffset: length,
+          });
+
+          // Animate mobile path using the same trigger range.
+          gsap.to(mobilePath, {
+            strokeDashoffset: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: timelineElement,
+              start: "top 75%",
+              end: "bottom 55%",
+              scrub: 1.5,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+
+        // 3D orbital animations.
+        orbitAnimations.forEach(([selector, rotation, duration]) => {
+          const element = section.querySelector<HTMLElement>(selector);
+
+          if (!element) return;
+
+          gsap.to(element, {
+            rotation,
+            transformOrigin: "50% 50%",
+            duration,
+            repeat: -1,
+            ease: "none",
+          });
+        });
+
+        // Animate each milestone.
+        rows.forEach((row) => {
+          const topTrunk = row.querySelector<SVGPathElement>(
+            ".journey-trunk-top"
+          );
+
+          const branch = row.querySelector<SVGPathElement>(
+            ".journey-branch-path"
+          );
+
+          const bottomTrunk = row.querySelector<SVGPathElement>(
+            ".journey-trunk-bottom"
+          );
+
+          const marker = row.querySelector<HTMLElement>(
+            ".journey-marker"
+          );
+
+          const year = row.querySelector<HTMLElement>(
+            ".journey-year"
+          );
+
+          const card = row.querySelector<HTMLElement>(
+            ".journey-card"
+          );
+
+          const isLeft = row.dataset.side === "left";
+
+          // Prepare desktop SVG paths.
+          [topTrunk, branch, bottomTrunk].forEach((path) => {
+            if (!path) return;
+
+            const length = path.getTotalLength();
+
+            gsap.set(path, {
+              strokeDasharray: length,
+              strokeDashoffset: length,
+            });
+          });
+
+          // Initial marker.
+          if (marker) {
+            gsap.set(marker, {
+              scale: 1,
+              boxShadow: "0 0 10px rgba(163,230,53,0.15)",
+            });
+          }
+
+          // Initial year.
+          if (year) {
+            gsap.set(year, {
+              x: 0,
+              opacity: 0.5,
+            });
+          }
+
+          // Initial card.
+          if (card) {
+            gsap.set(card, {
+              x: 0,
+              y: 18,
+              autoAlpha: 0,
+              backgroundColor: "rgba(255,255,255,0.04)",
+              borderColor: "rgba(255,255,255,0.10)",
+            });
+          }
+
+          // 1. Draw upper trunk.
+          if (topTrunk) {
+            timeline.to(topTrunk, {
+              strokeDashoffset: 0,
+              duration: 2.5,
+              ease: "none",
+            });
+          }
+
+          // 2. Activate marker.
+          if (marker) {
+            timeline.to(marker, {
+              scale: 1.25,
+              boxShadow: "0 0 28px rgba(163,230,53,0.65)",
+              duration: 0.5,
+              ease: "power1.out",
+            });
+          }
+
+          // 3. Animate year.
+          if (year) {
+            timeline.to(
+              year,
+              {
+                x: () =>
+                  window.matchMedia("(min-width: 768px)").matches
+                    ? 35
+                    : 8,
+                opacity: 1,
+                duration: 2,
+                ease: "power1.inOut",
+              },
+              "<"
+            );
+          }
+
+          // 4. Draw branch.
+          if (branch) {
+            timeline.to(branch, {
+              strokeDashoffset: 0,
+              duration: 3.5,
+              ease: "none",
+            });
+          }
+
+          // 5. Reveal card.
+          if (card) {
+            timeline.to(card, {
+              x: () => {
+                if (!window.matchMedia("(min-width: 768px)").matches) {
+                  return 0;
+                }
+
+                return isLeft ? 18 : -18;
+              },
+              y: 0,
+              autoAlpha: 1,
+              backgroundColor: "rgba(163,230,53,0.10)",
+              borderColor: "rgba(163,230,53,0.45)",
+              duration: 2,
+              ease: "power2.out",
+            });
+          }
+
+          // 6. Draw lower trunk.
+          if (bottomTrunk) {
+            timeline.to(bottomTrunk, {
+              strokeDashoffset: 0,
+              duration: 2.5,
+              ease: "none",
+            });
+          }
+        });
+      }, section);
+
+      contexts.push(ctx);
+    });
+
+    ScrollTrigger.refresh();
+  }
+
+  function cleanupCareerTree() {
+    contexts.forEach((ctx) => ctx.revert());
+    contexts = [];
+  }
+
+  // Initial page load.
+  initCareerTree();
+
+  // Astro View Transitions support.
+  document.addEventListener("astro:before-swap", cleanupCareerTree);
+  document.addEventListener("astro:page-load", initCareerTree);
+</script>

@@ -1,0 +1,697 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field'
+import type { AboutSectionBlock } from '../../lib/data'
+
+interface Props {
+  data: AboutSectionBlock
+}
+
+const { data } = Astro.props
+
+// HERO SECTION
+const hero = data.hero
+
+// STATISTICS
+const statistics = (data.statistics ?? []).flatMap((item) => {
+  if (!item) return []
+
+  return [{ source: item }]
+})
+
+// PROJECT SECTION
+const projectsSection = data.projectsSection
+
+// PROJECTS
+const projects = (data.projects ?? []).flatMap((project) => {
+  if (!project) return []
+
+  const technologies = (project.technologies ?? []).flatMap((technology) => {
+    if (!technology) return []
+
+    return [
+      {
+        source: technology,
+        name: technology.name ?? '',
+      },
+    ]
+  })
+
+  const features = (project.features ?? []).flatMap((feature) => {
+    if (!feature) return []
+
+    return [
+      {
+        source: feature,
+        title: feature.title ?? '',
+      },
+    ]
+  })
+
+  return [
+    {
+      source: project,
+      number: project.number ?? '',
+      title: project.title ?? '',
+      category: project.category ?? '',
+      description: project.description ?? '',
+      status: project.status ?? '',
+      image: project.image ?? '',
+      liveUrl: project.liveUrl ?? '',
+      github: project.githubUrl ?? '',
+      stars: project.stars ?? 0,
+      technologies,
+      features,
+    },
+  ]
+})
+
+// SKILLS SECTION
+const skillsSection = data.skillsSection
+
+// SKILL GROUPS
+const skillGroups = (data.skillGroups ?? []).flatMap((group) => {
+  if (!group) return []
+
+  return [
+    {
+      source: group,
+      number: group.number ?? '',
+      title: group.title ?? '',
+      description: group.description ?? '',
+      skills: (group.skills ?? []).filter(
+        (skill): skill is string => skill !== null
+      ),
+    },
+  ]
+})
+
+// PHILOSOPHY
+const philosophy = data.philosophy
+
+// CONTACT
+const contact = data.contact
+
+// TOTAL SKILLS
+const totalSkills = skillGroups.reduce(
+  (total, group) => total + group.skills.length,
+  0
+)
+---
+
+<section
+  id="about"
+  class="relative max-width-7xl overflow-hidden bg-[#080808] px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12"
+>
+  <!-- Background decoration -->
+  <div class="pointer-events-none absolute -right-48 top-20 h-[500px] w-[500px] rounded-full bg-[#C7FF68]/[0.035] blur-[140px]"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1400px]">
+
+    <!-- HERO SECTION -->
+    <div class="mb-32 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <div data-about-hero>
+        <div class="mb-8 flex items-center gap-3">
+          <span class="h-px w-10 bg-[#C7FF68]"></span>
+
+          <span
+            class="text-xs font-medium uppercase tracking-[0.3em] text-[#C7FF68]"
+            data-tina-field={hero && tinaField(hero, 'eyebrow')}
+          >
+            {hero?.eyebrow}
+          </span>
+        </div>
+
+        <h1 class="max-w-4xl text-5xl font-medium leading-[1.05] tracking-[-0.055em] sm:text-7xl lg:text-[100px]">
+          <span data-tina-field={hero && tinaField(hero, 'headingLine1')}>
+            {hero?.headingLine1}
+          </span>
+
+          <span
+            class="block text-[#777]"
+            data-tina-field={hero && tinaField(hero, 'headingLine2')}
+          >
+            {hero?.headingLine2}
+          </span>
+
+          <span
+            class="block text-[#C7FF68]"
+            data-tina-field={hero && tinaField(hero, 'headingHighlight')}
+          >
+            {hero?.headingHighlight}
+          </span>
+        </h1>
+      </div>
+
+      <!-- HERO INTRODUCTION -->
+      <div data-about-intro class="max-w-lg lg:pb-3 lg:pl-8">
+        <p
+          class="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-neutral-500"
+          data-tina-field={hero && tinaField(hero, 'introLabel')}
+        >
+          {hero?.introLabel}
+        </p>
+
+        <p
+          class="text-base leading-8 text-neutral-400 sm:text-lg"
+          data-tina-field={hero && tinaField(hero, 'introduction')}
+        >
+          {hero?.introduction}
+        </p>
+
+        <p
+          class="mt-5 text-base leading-8 text-neutral-400"
+          data-tina-field={hero && tinaField(hero, 'additionalDescription')}
+        >
+          {hero?.additionalDescription}
+        </p>
+
+        <a
+          href={hero?.githubUrl || 'https://github.com/shadowmkj'}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group mt-8 inline-flex items-center gap-3 text-sm font-semibold text-white transition-colors hover:text-[#C7FF68]"
+        >
+          <span data-tina-field={hero && tinaField(hero, 'githubLinkText')}>
+            {hero?.githubLinkText}
+          </span>
+
+          <svg
+            class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- STATISTICS -->
+    <div
+      data-stats
+      class="mb-32 grid grid-cols-2 border-y border-white/10 py-8 sm:grid-cols-3"
+    >
+      {statistics.map((stat) => (
+        <div class="border-r border-white/10 px-4 py-3 sm:px-8">
+          <span
+            class="stat-number block text-4xl font-medium tracking-tight sm:text-5xl"
+            data-tina-field={tinaField(stat.source, 'number')}
+          >
+            {stat.source.number}
+          </span>
+
+          <span
+            class="mt-3 block text-[10px] uppercase tracking-[0.2em] text-neutral-500"
+            data-tina-field={tinaField(stat.source, 'label')}
+          >
+            {stat.source.label}
+          </span>
+
+          <span
+            class="mt-2 block text-xs text-neutral-600"
+            data-tina-field={tinaField(stat.source, 'description')}
+          >
+            {stat.source.description}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <div id="projects" class="mb-32">
+      <div
+        data-reveal
+        class="mb-14 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
+      >
+        <div>
+          <div class="mb-5 flex items-center gap-3">
+            <span class="h-px w-8 bg-[#C7FF68]"></span>
+
+            <span
+              class="text-xs uppercase tracking-[0.25em] text-[#C7FF68]"
+              data-tina-field={projectsSection && tinaField(projectsSection, 'eyebrow')}
+            >
+              {projectsSection?.eyebrow}
+            </span>
+          </div>
+
+          <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-6xl">
+            <span
+              data-tina-field={projectsSection && tinaField(projectsSection, 'heading')}
+            >
+              {projectsSection?.heading}
+            </span>
+
+            <span
+              class="text-[#C7FF68]"
+              data-tina-field={projectsSection && tinaField(projectsSection, 'highlightedHeading')}
+            >
+              {projectsSection?.highlightedHeading}
+            </span>
+          </h2>
+        </div>
+
+        <p
+          class="max-w-xs text-sm leading-7 text-neutral-500"
+          data-tina-field={projectsSection && tinaField(projectsSection, 'description')}
+        >
+          {projectsSection?.description}
+        </p>
+      </div>
+
+      <!-- PROJECT CARDS -->
+      <div class="grid gap-5">
+        {projects.map((project) => (
+          <article
+            data-project-card
+            class="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101010] p-6 transition-colors duration-500 hover:border-[#C7FF68]/30 sm:p-9 lg:p-11"
+          >
+            <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#C7FF68]/[0.025] blur-[90px] transition-opacity duration-500 group-hover:bg-[#C7FF68]/[0.07]"></div>
+
+            <div class="relative z-10">
+              <div class="mb-9 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <span
+                    class="text-sm font-medium tabular-nums text-[#C7FF68]"
+                    data-tina-field={tinaField(project.source, 'number')}
+                  >
+                    / {project.number}
+                  </span>
+
+                  <span
+                    class="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500"
+                    data-tina-field={tinaField(project.source, 'category')}
+                  >
+                    {project.category}
+                  </span>
+                </div>
+
+                <span
+                  class="rounded-full border border-white/10 px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.15em] text-neutral-400"
+                  data-tina-field={tinaField(project.source, 'status')}
+                >
+                  {project.status}
+                </span>
+              </div>
+
+              <div class="grid gap-10 lg:grid-cols-[1fr_0.85fr]">
+                <!-- PROJECT DETAILS -->
+                <div>
+                  <h3
+                    class="mb-5 text-3xl font-medium tracking-[-0.04em] transition-colors duration-300 group-hover:text-[#C7FF68] sm:text-5xl"
+                    data-tina-field={tinaField(project.source, 'title')}
+                  >
+                    {project.title}
+                  </h3>
+
+                  <p
+                    class="max-w-2xl text-sm leading-8 text-neutral-400 sm:text-base"
+                    data-tina-field={tinaField(project.source, 'description')}
+                  >
+                    {project.description}
+                  </p>
+
+                  <!-- TECHNOLOGIES -->
+                  <div
+                    class="mt-8 flex flex-wrap gap-2"
+                    data-tina-field={tinaField(project.source, 'technologies')}
+                  >
+                    {project.technologies.map((technology) => (
+                      <span
+                        class="rounded-md border border-white/10 bg-white/[0.025] px-3 py-2 text-[10px] font-medium text-neutral-300"
+                        data-tina-field={tinaField(technology.source, 'name')}
+                      >
+                        {technology.name}
+                      </span>
+                    ))}
+                  </div>
+
+                  <!-- PROJECT LINKS AND STARS -->
+                  <div class="mt-9 flex flex-wrap items-center gap-5">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#C7FF68]"
+                        data-tina-field={tinaField(project.source, 'githubUrl')}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          class="h-5 w-5"
+                          fill="currentColor"
+                        >
+                          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.2 2.23 3.02 1.56.1-.73.39-1.23.7-1.52-2.48-.28-5.08-1.24-5.08-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.06 1.15a10.64 10.64 0 0 1 5.57 0c2.12-1.45 3.06-1.15 3.06-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.28-2.6 5.23-5.09 5.5.4.35.75 1.03.75 2.08v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                        </svg>
+
+                        View repository
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+
+                    {project.stars > 0 && (
+                      <span class="inline-flex items-center gap-2 text-sm text-neutral-400">
+                        <svg
+                          viewBox="0 0 24 24"
+                          class="h-4 w-4 text-[#C7FF68]"
+                          fill="currentColor"
+                        >
+                          <path d="m12 2 3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.76l-6.18 3.24L7 14.13 2 9.26l6.91-1L12 2Z" />
+                        </svg>
+
+                        <span data-tina-field={tinaField(project.source, 'stars')}>
+                          {project.stars} GitHub stars
+                        </span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <!-- PROJECT FEATURES -->
+                <div class="border-t border-white/10 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                  <span class="mb-6 block text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
+                    KEY FEATURES
+                  </span>
+
+                  <ul
+                    class="space-y-4"
+                    data-tina-field={tinaField(project.source, 'features')}
+                  >
+                    {project.features.map((feature) => (
+                      <li
+                        class="flex items-start gap-3 text-sm leading-6 text-neutral-400"
+                        data-tina-field={tinaField(feature.source, 'title')}
+                      >
+                        <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#C7FF68]"></span>
+                        {feature.title}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- SKILLS SECTION -->
+    <div id="skills" class="mb-32">
+      <div data-reveal class="mb-14">
+        <div class="mb-5 flex items-center gap-3">
+          <span class="h-px w-8 bg-[#C7FF68]"></span>
+
+          <span
+            class="text-xs uppercase tracking-[0.25em] text-[#C7FF68]"
+            data-tina-field={skillsSection && tinaField(skillsSection, 'eyebrow')}
+          >
+            {skillsSection?.eyebrow}
+          </span>
+        </div>
+
+        <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-6xl">
+          <span
+            data-tina-field={skillsSection && tinaField(skillsSection, 'heading')}
+          >
+            {skillsSection?.heading}
+          </span>
+
+          <span
+            class="text-[#C7FF68]"
+            data-tina-field={skillsSection && tinaField(skillsSection, 'highlightedHeading')}
+          >
+            {skillsSection?.highlightedHeading}
+          </span>
+        </h2>
+
+        <p
+          class="mt-5 max-w-xl text-sm leading-8 text-neutral-500"
+          data-tina-field={skillsSection && tinaField(skillsSection, 'description')}
+        >
+          {skillsSection?.description}
+        </p>
+      </div>
+
+      <!-- SKILL GROUPS -->
+      <div class="border-t border-white/10">
+        {skillGroups.map((group) => (
+          <div
+            data-skill-row
+            class="grid gap-5 border-b border-white/10 py-8 md:grid-cols-[100px_0.8fr_1.4fr] md:items-center"
+          >
+            <span
+              class="text-sm text-[#C7FF68]"
+              data-tina-field={tinaField(group.source, 'number')}
+            >
+              /{group.number}
+            </span>
+
+            <div>
+              <h3
+                class="text-xl font-medium text-white"
+                data-tina-field={tinaField(group.source, 'title')}
+              >
+                {group.title}
+              </h3>
+
+              <p
+                class="mt-2 text-xs leading-6 text-neutral-500"
+                data-tina-field={tinaField(group.source, 'description')}
+              >
+                {group.description}
+              </p>
+            </div>
+
+            <div
+              class="flex flex-wrap gap-2"
+              data-tina-field={tinaField(group.source, 'skills')}
+            >
+              {group.skills.map((skill) => (
+                <span class="skill-chip rounded-md border border-white/10 px-3 py-2 text-xs text-neutral-300 transition-all duration-300 hover:border-[#C7FF68]/50 hover:bg-[#C7FF68]/[0.05] hover:text-[#C7FF68]">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- DEVELOPER PHILOSOPHY -->
+    <div
+      data-reveal
+      class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101010] p-8 sm:p-14 lg:p-20"
+    >
+      <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#C7FF68]/[0.05] blur-[100px]"></div>
+
+      <div class="relative z-10 max-w-4xl">
+        <span
+          class="text-xs font-medium uppercase tracking-[0.25em] text-[#C7FF68]"
+          data-tina-field={philosophy && tinaField(philosophy, 'eyebrow')}
+        >
+          {philosophy?.eyebrow}
+        </span>
+
+        <h2 class="mt-8 text-3xl font-medium leading-tight tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+          <span
+            data-tina-field={philosophy && tinaField(philosophy, 'heading')}
+          >
+            {philosophy?.heading}
+          </span>
+
+          <span
+            class="text-neutral-600"
+            data-tina-field={philosophy && tinaField(philosophy, 'highlightedHeading')}
+          >
+            {philosophy?.highlightedHeading}
+          </span>
+        </h2>
+
+        <p
+          class="mt-8 max-w-2xl text-sm leading-8 text-neutral-400 sm:text-base"
+          data-tina-field={philosophy && tinaField(philosophy, 'description')}
+        >
+          {philosophy?.description}
+        </p>
+      </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div
+      data-reveal
+      class="mt-28 flex flex-col justify-between gap-8 border-t border-white/10 pt-10 sm:flex-row sm:items-center"
+    >
+      <div>
+        <span
+          class="text-xs uppercase tracking-[0.25em] text-neutral-500"
+          data-tina-field={contact && tinaField(contact, 'eyebrow')}
+        >
+          {contact?.eyebrow}
+        </span>
+
+        <h2
+          class="mt-4 text-3xl font-medium tracking-tight sm:text-4xl"
+          data-tina-field={contact && tinaField(contact, 'heading')}
+        >
+          {contact?.heading}
+        </h2>
+      </div>
+
+      <a
+        href={contact?.contactUrl || '/contact'}
+        class="group inline-flex w-fit items-center gap-4 border-b border-[#C7FF68] pb-3 text-sm font-semibold text-[#C7FF68] transition-colors hover:text-white"
+        data-tina-field={contact && tinaField(contact, 'contactUrl')}
+      >
+        <span data-tina-field={contact && tinaField(contact, 'buttonText')}>
+          {contact?.buttonText}
+        </span>
+
+        <span class="transition-transform duration-300 group-hover:translate-x-2">
+          →
+        </span>
+      </a>
+    </div>
+
+  </div>
+</section>
+```
+
+<!-- GSAP ANIMATIONS -->
+<script>
+  gsap.registerPlugin(ScrollTrigger)
+
+  const aboutContext = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    // Hero entrance
+    const hero = document.querySelector('[data-about-hero]')
+    const intro = document.querySelector('[data-about-intro]')
+
+    if (hero) {
+      gsap.from(hero.children, {
+        y: 70,
+        opacity: 0,
+        duration: 1.1,
+        stagger: 0.16,
+        ease: 'power4.out',
+      })
+    }
+
+    if (intro) {
+      gsap.from(intro.children, {
+        y: 35,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.15,
+        delay: 0.3,
+        ease: 'power3.out',
+      })
+    }
+
+    // Scroll reveal
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
+      gsap.from(element, {
+        y: 55,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 88%',
+          once: true,
+        },
+      })
+    })
+
+    // Project card entrance
+    gsap.utils.toArray<HTMLElement>('[data-project-card]').forEach((card) => {
+      gsap.from(card, {
+        y: 65,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 88%',
+          once: true,
+        },
+      })
+    })
+
+    // Statistics animation
+    gsap.from('.stat-number', {
+      y: 25,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '[data-stats]',
+        start: 'top 85%',
+        once: true,
+      },
+    })
+
+    // Skill rows and chips
+    gsap.utils.toArray<HTMLElement>('[data-skill-row]').forEach((row) => {
+      const chips = row.querySelectorAll('.skill-chip')
+
+      gsap.from(row, {
+        y: 35,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 90%',
+          once: true,
+        },
+      })
+
+      mm.add('(min-width: 768px)', () => {
+        gsap.from(chips, {
+          y: 15,
+          opacity: 0,
+          stagger: 0.045,
+          duration: 0.45,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: row,
+            start: 'top 85%',
+            once: true,
+          },
+        })
+      })
+    })
+
+    // Subtle project hover animation
+    gsap.utils.toArray<HTMLElement>('[data-project-card]').forEach((card) => {
+      const glow = card.querySelector('div.pointer-events-none')
+
+      if (!glow) return
+
+      const enter = () => gsap.to(glow, {
+        opacity: 1,
+        duration: 0.4,
+        ease: 'power2.out',
+      })
+
+      const leave = () => gsap.to(glow, {
+        opacity: 0.5,
+        duration: 0.4,
+        ease: 'power2.out',
+      })
+
+      card.addEventListener('mouseenter', enter)
+      card.addEventListener('mouseleave', leave)
+    })
+
+    ScrollTrigger.refresh()
+  })
+
+  document.addEventListener('astro:before-swap', () => {
+    aboutContext.revert()
+  }, { once: true })
+</script>
