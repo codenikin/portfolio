@@ -1,0 +1,35 @@
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# Astro build output
+dist
+.astro
+
+# TinaCMS generated/cache files
+.tina/__generated__
+
+# Git
+.git
+.gitignore
+
+# Environment files and secrets
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
