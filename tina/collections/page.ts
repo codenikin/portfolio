@@ -1,13 +1,7 @@
 import type { Collection } from 'tinacms';
 import { heroBlockSchema } from '../../src/components/blocks/hero.template';
 import { featuresBlockSchema } from '../../src/components/blocks/features.template';
-import { statsBlockSchema } from '../../src/components/blocks/stats.template';
-import { ctaBlockSchema } from '../../src/components/blocks/cta.template';
-import { testimonialBlockSchema } from '../../src/components/blocks/testimonial.template';
-import { calloutBlockSchema } from '../../src/components/blocks/callout.template';
 import { contentBlockSchema } from '../../src/components/blocks/content.template';
-import { videoBlockSchema } from '../../src/components/blocks/video.template';
-import { splitBlockSchema } from '../../src/components/blocks/split.template';
 import { heroProfileBlockSchema } from '../../src/components/blocks/heroProfile.template';
 import { scrollWritingBlockSchema } from '../../src/components/blocks/scrollwriting.template';
 import { careerTreeBlockSchema } from '../../src/components/blocks/CareerTree.template';
@@ -42,14 +36,8 @@ export const PageCollection: Collection = {
 			ui: { visualSelector: true },
 			templates: [
 				heroBlockSchema,
-				calloutBlockSchema,
 				featuresBlockSchema,
-				statsBlockSchema,
-				ctaBlockSchema,
 				contentBlockSchema,
-				testimonialBlockSchema,
-				videoBlockSchema,
-				splitBlockSchema,
 				heroProfileBlockSchema,
 				scrollWritingBlockSchema,
 				careerTreeBlockSchema,

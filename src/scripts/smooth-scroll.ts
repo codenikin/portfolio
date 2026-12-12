@@ -1,3 +1,4 @@
+
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -5,28 +6,44 @@ import 'lenis/dist/lenis.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Initialize Lenis
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  anchors: true,
-})
+// Prevent duplicate initialization
+const existing = (window as Window & {
+  __lenis?: Lenis
+}).__lenis
 
-// Sync Lenis with GSAP ScrollTrigger
-lenis.on('scroll', ScrollTrigger.update)
+if (!existing) {
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    anchors: true,
+  })
 
-// Use GSAP ticker to update Lenis
-const update = (time: number) => {
-  lenis.raf(time * 1000)
+  // Make Lenis globally accessible if needed
+  ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
+
+  // Synchronize Lenis and ScrollTrigger
+  lenis.on('scroll', ScrollTrigger.update)
+
+  // GSAP ticker drives Lenis
+  const update = (time: number) => {
+    lenis.raf(time * 1000)
+  }
+
+  gsap.ticker.add(update)
+
+  // Prevent lag smoothing
+  gsap.ticker.lagSmoothing(0)
 }
 
-gsap.ticker.add(update)
+// Refresh ScrollTrigger after page content is ready
+const refreshScroll = () => {
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh()
+  })
+}
 
-// Disable GSAP lag smoothing
-gsap.ticker.lagSmoothing(0)
+window.addEventListener('load', refreshScroll, { once: true })
 
-// Refresh ScrollTrigger after page loads
-window.addEventListener('load', () => {
-  ScrollTrigger.refresh()
-})
+// Support Astro client-side navigation
+document.addEventListener('astro:page-load', refreshScroll)

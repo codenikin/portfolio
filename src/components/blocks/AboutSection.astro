@@ -1,33 +1,22 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field'
 import type { AboutSectionBlock } from '../../lib/data'
-
 interface Props {
   data: AboutSectionBlock
 }
 
 const { data } = Astro.props
-
-// HERO SECTION
 const hero = data.hero
-
-// STATISTICS
 const statistics = (data.statistics ?? []).flatMap((item) => {
   if (!item) return []
-
   return [{ source: item }]
 })
 
-// PROJECT SECTION
 const projectsSection = data.projectsSection
-
-// PROJECTS
 const projects = (data.projects ?? []).flatMap((project) => {
   if (!project) return []
-
   const technologies = (project.technologies ?? []).flatMap((technology) => {
     if (!technology) return []
-
     return [
       {
         source: technology,
@@ -35,10 +24,8 @@ const projects = (data.projects ?? []).flatMap((project) => {
       },
     ]
   })
-
   const features = (project.features ?? []).flatMap((feature) => {
     if (!feature) return []
-
     return [
       {
         source: feature,
@@ -65,7 +52,7 @@ const projects = (data.projects ?? []).flatMap((project) => {
   ]
 })
 
-// SKILLS SECTION
+// SKILLS SECTIONglow
 const skillsSection = data.skillsSection
 
 // SKILL GROUPS
@@ -100,19 +87,15 @@ const totalSkills = skillGroups.reduce(
 
 <section
   id="about"
-  class="relative max-width-7xl overflow-hidden bg-[#080808] px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12"
+  class="relative max-w-7xl mx-auto overflow-hidden bg-[#080808] px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12"
 >
-  <!-- Background decoration -->
   <div class="pointer-events-none absolute -right-48 top-20 h-[500px] w-[500px] rounded-full bg-[#C7FF68]/[0.035] blur-[140px]"></div>
-
   <div class="relative z-10 mx-auto max-w-[1400px]">
-
     <!-- HERO SECTION -->
     <div class="mb-32 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
       <div data-about-hero>
         <div class="mb-8 flex items-center gap-3">
           <span class="h-px w-10 bg-[#C7FF68]"></span>
-
           <span
             class="text-xs font-medium uppercase tracking-[0.3em] text-[#C7FF68]"
             data-tina-field={hero && tinaField(hero, 'eyebrow')}
@@ -120,19 +103,16 @@ const totalSkills = skillGroups.reduce(
             {hero?.eyebrow}
           </span>
         </div>
-
         <h1 class="max-w-4xl text-5xl font-medium leading-[1.05] tracking-[-0.055em] sm:text-7xl lg:text-[100px]">
           <span data-tina-field={hero && tinaField(hero, 'headingLine1')}>
             {hero?.headingLine1}
           </span>
-
           <span
             class="block text-[#777]"
             data-tina-field={hero && tinaField(hero, 'headingLine2')}
           >
             {hero?.headingLine2}
           </span>
-
           <span
             class="block text-[#C7FF68]"
             data-tina-field={hero && tinaField(hero, 'headingHighlight')}
@@ -141,7 +121,6 @@ const totalSkills = skillGroups.reduce(
           </span>
         </h1>
       </div>
-
       <!-- HERO INTRODUCTION -->
       <div data-about-intro class="max-w-lg lg:pb-3 lg:pl-8">
         <p
@@ -150,14 +129,12 @@ const totalSkills = skillGroups.reduce(
         >
           {hero?.introLabel}
         </p>
-
         <p
           class="text-base leading-8 text-neutral-400 sm:text-lg"
           data-tina-field={hero && tinaField(hero, 'introduction')}
         >
           {hero?.introduction}
         </p>
-
         <p
           class="mt-5 text-base leading-8 text-neutral-400"
           data-tina-field={hero && tinaField(hero, 'additionalDescription')}
@@ -187,8 +164,6 @@ const totalSkills = skillGroups.reduce(
         </a>
       </div>
     </div>
-
-    <!-- STATISTICS -->
     <div
       data-stats
       class="mb-32 grid grid-cols-2 border-y border-white/10 py-8 sm:grid-cols-3"
@@ -268,8 +243,17 @@ const totalSkills = skillGroups.reduce(
             data-project-card
             class="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101010] p-6 transition-colors duration-500 hover:border-[#C7FF68]/30 sm:p-9 lg:p-11"
           >
-            <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#C7FF68]/[0.025] blur-[90px] transition-opacity duration-500 group-hover:bg-[#C7FF68]/[0.07]"></div>
-
+            {/* <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#C7FF68]/[0.025] blur-[90px] transition-opacity duration-500 group-hover:bg-[#C7FF68]/[0.07]"></div> */}
+<div
+  class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full
+  bg-[#C7FF68]/[0.04] blur-[90px]
+  scale-100 opacity-60
+  transition-all duration-700 ease-out
+  group-hover:bg-[#C7FF68]/[0.18]
+  group-hover:blur-[100px]
+  group-hover:scale-125
+  group-hover:opacity-100">
+</div>
             <div class="relative z-10">
               <div class="mb-9 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
@@ -568,7 +552,9 @@ const totalSkills = skillGroups.reduce(
     // Hero entrance
     const hero = document.querySelector('[data-about-hero]')
     const intro = document.querySelector('[data-about-intro]')
-
+    const glow = document.querySelector<HTMLElement>(
+      '[data-menu-glow]'
+    )
     if (hero) {
       gsap.from(hero.children, {
         y: 70,
