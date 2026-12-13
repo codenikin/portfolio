@@ -54,7 +54,7 @@ function getSiteUrl() {
 // https://astro.build/config
 export default defineConfig({
 	site: getSiteUrl(),
-	output: 'static',
+	output: 'server',
 	adapter: await getAdapter(),
 	redirects: { '/home': '/' },
 	integrations: [mdx(), sitemap(), icon(), tina()],
