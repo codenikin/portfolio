@@ -32,13 +32,13 @@ const heading = data.heading || 'MY WORKS'
           class="block py-0.5 "
           data-tina-field={tinaField(data, 'heading')}
         >
-          {
-            heading.split('').map((char) => (
-              <span class="inline-block will-change-transform">
-                {char === ' ' ? '\u00A0' : char}
-              </span>
-            ))
-          }
+         {
+  heading.split('').map((char) => (
+    <span class="intro-char inline-block will-change-transform">
+      {char === ' ' ? '\u00A0' : char}
+    </span>
+  ))
+}
         </span>
       </h2>
     </div>
@@ -127,56 +127,77 @@ const heading = data.heading || 'MY WORKS'
 </section>
 
 <script>
-  import gsap from 'gsap'
-  import { ScrollTrigger } from 'gsap/ScrollTrigger'
-  gsap.registerPlugin(ScrollTrigger)
+
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+function initIntroAnimations() {
   const sections = document.querySelectorAll<HTMLElement>(
     '[data-intro-section]'
   )
+
   sections.forEach((section) => {
-    // Prevent duplicate initialization
     if (section.dataset.gsapInitialized === 'true') return
+
     section.dataset.gsapInitialized = 'true'
-const headingLines = Array.from(
-  section.querySelectorAll<HTMLElement>('.intro-char')
-).reverse()
+
+    const headingChars = section.querySelectorAll<HTMLElement>(
+      '.intro-char'
+    )
+
     const projectCards = section.querySelectorAll<HTMLElement>(
       '.intro-project'
     )
+
     const projectImages = section.querySelectorAll<HTMLElement>(
       '.intro-project-image'
     )
+
     const label = section.querySelector('.intro-label')
-    const description = section.querySelector('.intro-description')
     const bottom = section.querySelector('.intro-bottom')
-    gsap.set(headingLines, {
-      yPercent: 110,
-      rotateX: -70,
-      transformOrigin: '50% 100%',
-      opacity: 0,
-    })
-    gsap.set(label, {
-      y: 25,
-      opacity: 0,
-    })
-    gsap.set(description, {
-      y: 40,
-      opacity: 0,
-    })
-    gsap.set(projectCards, {
-      y: 140,
-      rotateX: 12,
-      opacity: 0,
-      transformPerspective: 1200,
-    })
-    gsap.set(projectImages, {
-      scale: 1.35,
-      transformOrigin: 'center center',
-    })
-    gsap.set(bottom, {
-      y: 30,
-      opacity: 0,
-    })
+
+    // Set initial states only when targets exist.
+    if (headingChars.length) {
+      gsap.set(headingChars, {
+        yPercent: 110,
+        rotateX: -70,
+        transformOrigin: '50% 100%',
+        opacity: 0,
+      })
+    }
+
+    if (label) {
+      gsap.set(label, {
+        y: 25,
+        opacity: 0,
+      })
+    }
+
+    if (projectCards.length) {
+      gsap.set(projectCards, {
+        y: 140,
+        rotateX: 12,
+        opacity: 0,
+        transformPerspective: 1200,
+      })
+    }
+
+    if (projectImages.length) {
+      gsap.set(projectImages, {
+        scale: 1.35,
+        transformOrigin: 'center center',
+      })
+    }
+
+    if (bottom) {
+      gsap.set(bottom, {
+        y: 30,
+        opacity: 0,
+      })
+    }
+
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
@@ -187,79 +208,76 @@ const headingLines = Array.from(
       },
     })
 
-    tl.to(label, {
-      y: 0,
-      opacity: 1,
-      duration: 0.5,
-      ease: 'none',
-    })
-      .to(
-        headingLines,
-        {
-          yPercent: 0,
-          rotateX: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.18,
-          ease: 'power3.out',
-        },
-        0.1
-      )
-      .to(
-        description,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: 'none',
-        },
-        0.65
-      )
-      .to(
-        projectCards,
-        {
-          y: 0,
-          rotateX: 0,
-          opacity: 1,
-          duration: 1.1,
-          stagger: 0.15,
-          ease: 'power3.out',
-        },
-        0.9
-      )
-      .to(
-        projectImages,
-        {
-          scale: 1,
-          duration: 1.4,
-          stagger: 0.15,
-          ease: 'power2.out',
-        },
-        0.9
-      )
-      .to(
-        bottom,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: 'none',
-        },
-        1.8
-      )
-
-    // Independent subtle image parallax
-    projectImages.forEach((image, index) => {
-      gsap.to(image, {
-        yPercent: index === 1 ? -9 : -5,
+    if (label) {
+      tl.to(label, {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
         ease: 'none',
-        scrollTrigger: {
-          trigger: image,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1,
-        },
+      }, 0)
+    }
+
+    if (headingChars.length) {
+      tl.to(headingChars, {
+        yPercent: 0,
+        rotateX: 0,
+        opacity: 1,
+        duration: 1,
+        stagger: 0.035,
+        ease: 'power3.out',
+      }, 0.1)
+    }
+
+    if (projectCards.length) {
+      tl.to(projectCards, {
+        y: 0,
+        rotateX: 0,
+        opacity: 1,
+        duration: 1.1,
+        stagger: 0.15,
+        ease: 'power3.out',
+      }, 0.7)
+    }
+
+    if (projectImages.length) {
+      tl.to(projectImages, {
+        scale: 1,
+        duration: 1.4,
+        stagger: 0.15,
+        ease: 'power2.out',
+      }, 0.7)
+
+      // Independent image parallax.
+      projectImages.forEach((image, index) => {
+        gsap.to(image, {
+          yPercent: index === 1 ? -9 : -5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: image,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        })
       })
-    })
+    }
+
+    if (bottom) {
+      tl.to(bottom, {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
+        ease: 'none',
+      }, 1.8)
+    }
   })
+
+  ScrollTrigger.refresh()
+}
+
+document.addEventListener('astro:page-load', initIntroAnimations)
+
+// Initial page load.
+initIntroAnimations()
+
 </script>
