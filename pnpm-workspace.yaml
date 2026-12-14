@@ -1,5 +1,10 @@
+
 packages:
   - .
+
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - vite@8.4.3
 
 allowBuilds:
   better-sqlite3: true
