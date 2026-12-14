@@ -1,0 +1,699 @@
+---
+import SectionHeading from '../SectionHeading.astro'
+import { tinaField } from '@tinacms/astro/tina-field'
+import type { CvBlock } from '../../lib/data'
+interface Props {
+  data: CvBlock
+}
+const { data } = Astro.props
+const personalInfo = data.personalInfo
+const profile = data.profile
+const skills = (data.skills ?? []).filter((item) => item !== null)
+const experiences = (data.experience ?? []).filter(
+  (item) => item !== null
+)
+const projects = (data.projects ?? []).filter((item) => item !== null)
+const education = data.education
+const footer = data.footer
+---
+
+<section
+  data-cv-section
+  class="relative overflow-hidden bg-[#080808] px-4 py-24 text-white sm:px-8 lg:px-12"
+>
+
+  <div class="relative mx-auto w-full max-w-7xl">
+
+    <!-- Section heading -->
+    <div class="mb-12 text-center cv-controls">
+      <span
+        class="text-[11px] font-semibold uppercase tracking-[0.4em] text-white"
+        data-tina-field={tinaField(data, 'eyebrow')}
+      >
+        {data.eyebrow}
+      </span>
+
+      <h2
+        class="mt-4  text-4xl font-medium sm:text-5xl lg:text-6xl"
+        data-tina-field={tinaField(data, 'sectionTitle')}
+      >
+        {data.sectionTitle}
+      </h2>
+
+      <p
+        class="mx-auto mt-4 max-w-lg text-sm leading-7 text-white"
+        data-tina-field={tinaField(data, 'sectionDescription')}
+      >
+        {data.sectionDescription}
+      </p>
+
+      <button
+        id="download-cv"
+        type="button"
+        class="mt-7 inline-flex items-center gap-3 border border-[#9B7541] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#9B7541] hover:text-white"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M12 15V3" />
+        </svg>
+        Download CV
+      </button>
+    </div>
+
+    <!-- CV paper -->
+    <div
+      data-cv-paper
+      class="cv-paper relative mx-auto max-w-5xl border border-[#D9CEBC] bg-white text-[#29251F] p-3 shadow-[0_0_20px_rgba(0,0,0,0.06),0_30px_100px_rgba(0,0,0,0.12)] sm:p-5 lg:p-8"
+    >
+      <div
+        data-cv-glow
+        class="pointer-events-none absolute -inset-[3px] border-2 border-[#9B7541] opacity-0 blur-[18px]"
+      ></div>
+
+      <div class="pointer-events-none absolute inset-3 border border-[#D9CEBC] sm:inset-5"></div>
+
+      <div class="cv-content relative z-10 px-3 py-8 sm:px-7 sm:py-12 lg:px-12">
+
+        <!-- Header -->
+        <header class="cv-header mb-12 border-b border-[#D9CEBC] pb-9">
+          <div class="mb-5 flex items-center justify-center gap-4">
+            <span class="h-px w-12 bg-[#9B7541]"></span>
+
+            <span
+              class="text-[9px] tracking-[0.35em] text-black"
+              data-tina-field={personalInfo ? tinaField(personalInfo, 'headerLabel') : undefined}
+            >
+              {personalInfo?.headerLabel}
+            </span>
+
+            <span class="h-px w-12 bg-[#9B7541]"></span>
+          </div>
+
+          <h1
+            class="text-center  text-2xl font-medium tracking-wide sm:text-3xl"
+            data-tina-field={personalInfo ? tinaField(personalInfo, 'name') : undefined}
+          >
+            {personalInfo?.name}
+          </h1>
+
+          <p
+            class="mt-3 text-center text-[10px] font-medium uppercase tracking-[0.35em] text-[#9B7541]"
+            data-tina-field={personalInfo ? tinaField(personalInfo, 'role') : undefined}
+          >
+            {personalInfo?.role}
+          </p>
+
+          <div class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] text-[#71695E]">
+            {personalInfo?.phone && (
+              <a
+                href={`tel:${personalInfo.phone.replace(/\s/g, '')}`}
+                data-tina-field={tinaField(personalInfo, 'phone')}
+              >
+                {personalInfo.phone}
+              </a>
+            )}
+
+            <span class="hidden sm:inline">✦</span>
+
+            {personalInfo?.email && (
+              <a
+                href={`mailto:${personalInfo.email}`}
+                data-tina-field={tinaField(personalInfo, 'email')}
+              >
+                {personalInfo.email}
+              </a>
+            )}
+
+            <span class="hidden sm:inline">✦</span>
+
+            {personalInfo?.githubUrl && (
+              <a
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-tina-field={tinaField(personalInfo, 'githubUrl')}
+              >
+                GitHub
+              </a>
+            )}
+
+            <span class="hidden sm:inline">✦</span>
+
+            {personalInfo?.linkedinUrl && (
+              <a
+                href={personalInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-tina-field={tinaField(personalInfo, 'linkedinUrl')}
+              >
+                LinkedIn
+              </a>
+            )}
+          </div>
+        </header>
+
+        <!-- Summary -->
+        {profile && (
+          <div class="cv-block mb-10">
+            <div data-tina-field={tinaField(profile, 'title')}>
+              <SectionHeading
+                title={profile.title ?? 'Profile'}
+                number={profile.number ?? '01'}
+              />
+            </div>
+
+            <p
+              class="text-sm leading-7 text-[#5F574D]"
+              data-tina-field={tinaField(profile, 'description')}
+            >
+              {profile.description}
+            </p>
+          </div>
+        )}
+
+        <!-- Skills -->
+        <div class="cv-block mb-10">
+          <SectionHeading title="Technical Skills" number="02" />
+
+          <div class="grid grid-cols-1 gap-0 sm:grid-cols-2">
+            {skills.map((skill) => (
+              <div
+                class="border-b border-[#E5DCCF] py-4 sm:pr-5"
+                data-tina-field={tinaField(skill)}
+              >
+                <h3
+                  class="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9B7541]"
+                  data-tina-field={tinaField(skill, 'category')}
+                >
+                  {skill.category}
+                </h3>
+
+                <p
+                  class="text-sm leading-6 text-[#514A41]"
+                  data-tina-field={tinaField(skill, 'items')}
+                >
+                  {skill.items}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Experience -->
+
+<div class="cv-block mb-10">
+  <SectionHeading title="Experience" number="03" />
+
+  <div class="space-y-8">
+    {experiences.map((experience) => (
+      <article
+        class="cv-item"
+        data-tina-field={tinaField(experience)}
+      >
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <div>
+            <h3
+              class=" text-xl font-medium"
+              data-tina-field={tinaField(experience, 'role')}
+            >
+              {experience.role}
+            </h3>
+
+            <p
+              class="mt-1 text-xs text-[#9B7541]"
+              data-tina-field={tinaField(experience, 'company')}
+            >
+              {experience.company}
+            </p>
+          </div>
+
+          <span
+            class="text-[10px] uppercase tracking-widest text-[#9B7541]"
+            data-tina-field={tinaField(experience, 'period')}
+          >
+            {experience.period}
+          </span>
+        </div>
+
+        <ul class="mt-5 space-y-3">
+          {(experience.points ?? [])
+            .filter((point) => point !== null)
+            .map((point, index) => (
+              <li
+                class="flex gap-3 text-[12px] leading-6 text-[#62594E]"
+                data-tina-field={tinaField(experience, 'points', index)}
+              >
+                <span class="mt-1 text-[#9B7541]">✦</span>
+                <span>{point}</span>
+              </li>
+            ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</div>
+
+
+
+        <!-- Projects -->
+        <div class="cv-block mb-10">
+          <SectionHeading title="Selected Projects" number="04" />
+
+          <div class="space-y-7">
+            {projects.map((project) => (
+              <article
+                class="cv-item border-b border-[#E5DCCF] pb-6 last:border-0"
+                data-tina-field={tinaField(project)}
+              >
+                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                  <div>
+                    <h3
+                      class=" text-xl font-medium"
+                      data-tina-field={tinaField(project, 'name')}
+                    >
+                      {project.name}
+                    </h3>
+
+                    <p
+                      class="mt-1 text-xs text-[#71695E]"
+                      data-tina-field={tinaField(project, 'subtitle')}
+                    >
+                      {project.subtitle}
+                    </p>
+                  </div>
+
+                  {project.stars && (
+                    <span
+                      class="text-[9px] uppercase tracking-widest text-[#9B7541]"
+                      data-tina-field={tinaField(project, 'stars')}
+                    >
+                      {project.stars}
+                    </span>
+                  )}
+                </div>
+
+                <p
+                  class="mt-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#9B7541]"
+                  data-tina-field={tinaField(project, 'stack')}
+                >
+                  Tech Stack: {project.stack}
+                </p>
+
+                <ul class="mt-3 space-y-2">
+                  {(project.points ?? []).filter((point) => point !== null).map((point, index) => (
+                    <li
+                      class="flex gap-3 text-[12px] leading-6 text-[#62594E]"
+                      data-tina-field={tinaField(project, 'points', index)}
+                    >
+                      <span class="text-[#9B7541]">✦</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-block text-[9px] uppercase tracking-[0.2em] text-[#9B7541] hover:underline"
+                    data-tina-field={tinaField(project, 'link')}
+                  >
+                    View Project ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Education -->
+        {education && (
+          <div class="cv-block">
+            <SectionHeading
+              title={education.title ?? 'Education'}
+              number={education.number ?? '05'}
+            />
+
+            <div class="flex flex-col justify-between gap-3 sm:flex-row">
+              <div>
+                <h3
+                  class=" text-xl font-medium"
+                  data-tina-field={tinaField(education, 'degree')}
+                >
+                  {education.degree}
+                </h3>
+
+                <p
+                  class="mt-1 text-sm text-[#71695E]"
+                  data-tina-field={tinaField(education, 'subject')}
+                >
+                  {education.subject}
+                </p>
+
+                <p
+                  class="mt-2 text-xs text-[#71695E]"
+                  data-tina-field={tinaField(education, 'institution')}
+                >
+                  {education.institution}
+                </p>
+
+                <p
+                  class="mt-3 text-[10px] text-[#9B7541]"
+                  data-tina-field={tinaField(education, 'activity')}
+                >
+                  {education.activity}
+                </p>
+              </div>
+
+              <span
+                class="text-[10px] uppercase tracking-widest text-[#9B7541]"
+                data-tina-field={tinaField(education, 'period')}
+              >
+                {education.period}
+              </span>
+            </div>
+          </div>
+        )}
+
+        <!-- Footer -->
+        {footer && (
+          <footer class="mt-12 border-t border-[#D9CEBC] pt-8 text-center">
+            <div class="mb-4 flex items-center justify-center gap-3">
+              <span class="h-px w-12 bg-[#9B7541]"></span>
+              <span class="text-lg text-[#9B7541]">✦</span>
+              <span class="h-px w-12 bg-[#9B7541]"></span>
+            </div>
+
+            <p
+              class=" text-xl italic"
+              data-tina-field={tinaField(footer, 'quote')}
+            >
+              {footer.quote}
+            </p>
+
+            <p
+              class="mt-3 text-[9px] uppercase tracking-[0.25em] text-[#71695E]"
+              data-tina-field={tinaField(footer, 'caption')}
+            >
+              {footer.caption}
+            </p>
+          </footer>
+        )}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PDF download and GSAP animations -->
+
+
+<script>
+  import gsap from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  let cleanup: (() => void) | undefined
+
+  const setupCV = () => {
+    const section = document.querySelector<HTMLElement>('[data-cv-section]')
+    const button = document.querySelector<HTMLButtonElement>('#download-cv')
+
+    if (!section || !button) return
+
+    const handleDownload = async () => {
+      const paper = section.querySelector<HTMLElement>('[data-cv-paper]')
+
+      if (!paper) {
+        console.error('CV paper element not found')
+        return
+      }
+
+      button.disabled = true
+      const originalText = button.innerText
+
+      button.innerText = 'Preparing PDF...'
+
+      try {
+        // Wait for fonts and images before opening print preview.
+        if (document.fonts?.ready) {
+          await document.fonts.ready
+        }
+
+        const images = Array.from(paper.querySelectorAll('img'))
+
+        await Promise.all(
+          images.map((img) => {
+            if (img.complete) return Promise.resolve()
+
+            return new Promise<void>((resolve) => {
+              img.addEventListener('load', () => resolve(), { once: true })
+              img.addEventListener('error', () => resolve(), { once: true })
+            })
+          })
+        )
+
+        button.disabled = false
+        button.innerText = originalText
+
+        window.print()
+      } catch (error) {
+        console.error('CV PDF preparation failed:', error)
+        alert('Unable to prepare CV. Please try again.')
+      } finally {
+        button.disabled = false
+        button.innerText = originalText
+      }
+    }
+
+    button.addEventListener('click', handleDownload)
+
+    const ctx = gsap.context(() => {
+      gsap.from('.cv-header', {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        ease: 'power3.out',
+      })
+
+      gsap.utils.toArray<HTMLElement>('.cv-block').forEach((block) => {
+        gsap.from(block, {
+          opacity: 0,
+          y: 35,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: block,
+            start: 'top 85%',
+            once: true,
+          },
+        })
+      })
+    }, section)
+
+    return () => {
+      button.removeEventListener('click', handleDownload)
+      ctx.revert()
+    }
+  }
+
+  const initializeCV = () => {
+    cleanup?.()
+    cleanup = setupCV()
+  }
+
+  document.addEventListener('astro:page-load', initializeCV)
+
+  initializeCV()
+
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.()
+    cleanup = undefined
+  })
+</script>
+
+
+<style is:global>
+  /*
+   * Screen layout
+   * Keep the on-page CV comfortable to read. Print rules below create
+   * a separate compact A4 layout without changing the website appearance.
+   */
+ 
+.cv-paper {
+  box-sizing: border-box;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 9mm;
+  }
+
+  html,
+  body {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #29251f !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  [data-cv-paper],
+  [data-cv-paper] * {
+    visibility: visible !important;
+  }
+
+  .cv-controls,
+  #download-cv,
+  nav,
+  footer[aria-label="site-footer"] {
+    display: none !important;
+  }
+
+  [data-cv-section] {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  [data-cv-section] > * {
+    visibility: hidden !important;
+  }
+
+  [data-cv-paper],
+  [data-cv-paper] * {
+    visibility: visible !important;
+  }
+
+  [data-cv-paper] {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0.35mm solid #d9cebc !important;
+    border-radius: 0 !important;
+    background: #fcfaf5 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .cv-content {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 5mm 6mm !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cv-content * {
+    visibility: visible !important;
+  }
+
+  .cv-header,
+  .cv-block,
+  .cv-item {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    filter: none !important;
+    text-shadow: none !important;
+  }
+
+  .cv-header {
+    margin-bottom: 5mm !important;
+    padding-bottom: 4mm !important;
+  }
+
+  .cv-header h1 {
+    font-size: 22pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .cv-block {
+    margin-bottom: 5mm !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .cv-block h2 {
+    margin-bottom: 2.5mm !important;
+    padding-bottom: 1.5mm !important;
+    font-size: 10pt !important;
+    break-after: avoid !important;
+  }
+
+  .cv-block p {
+    font-size: 8pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .cv-block .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 5mm !important;
+  }
+
+  .cv-block .grid > div,
+  .cv-item {
+    break-inside: avoid !important;
+  }
+
+  [data-cv-glow],
+  [data-cv-paper] > .pointer-events-none {
+    display: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  img,
+  svg {
+    max-width: 100% !important;
+  }
+}
+
+</style>
