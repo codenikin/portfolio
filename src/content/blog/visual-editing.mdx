@@ -79,3 +79,13 @@ To solve this, I had to build custom BitWriter and BitReader abstractions.
 The BitWriter Architecture
 
 The BitWriter uses a 64-bit integer as a bit accumulator (reservoir). It packs variable-length bits into the accumulator and siphons off completed 8-bit byte
+
+```
+typedef struct BitWriter {
+    FILE *out;
+    uint8_t buffer[4096];     // 4 KiB block buffer
+    size_t buffer_pos;         // Cursor in buffer
+    uint64_t accumulator;      // 64-bit temporary bit reservoir
+    uint8_t bits_in_buffer;    // Unwritten bits count (0 to 64)
+} BitWriter;
+```
