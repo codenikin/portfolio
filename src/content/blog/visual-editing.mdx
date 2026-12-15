@@ -99,3 +99,21 @@ Bitwise-OR the new codeword into the lower $L$ bits.
 Increment bits\_in\_buffer by $L$.
 
 Whenever bits\_in\_buffer >= 8, extract the top 8 bits, store them in the output buffer, and decrement bits\_in\_buffer by 8.
+
+```
+static inline void bit_writer_write(BitWriter *bw, uint32_t code, uint8_t length) {
+    uint64_t mask = (length == 32U) ? 0xFFFFFFFFULL : ((1ULL << length) - 1ULL);
+    bw->accumulator = (bw->accumulator << length) | ((uint64_t)code & mask);
+    bw->bits_in_buffer += length;
+
+    while (bw->bits_in_buffer >= 8U) {
+        bw->bits_in_buffer -= 8U;
+        uint8_t byte = (uint8_t)((bw->accumulator >> bw->bits_in_buffer) & 0xFFU);
+        bw->buffer[bw->buffer_pos++] = byte;
+        if (bw->buffer_pos == 4096) {
+            fwrite(bw->buffer, 1, 4096, bw->out);
+            bw->buffer_pos = 0;
+        }
+    }
+}
+```
