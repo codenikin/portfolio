@@ -24,12 +24,26 @@ Whether a byte is the letter 'e' (which appears thousands of times in English pr
 '~' -> 01111110 (8 bits)
 ```
 
-That `data-tina-field` is what makes the heading clickable in the editor. You will find it throughout this starter's components, on titles, body copy, hero images, and dates.
+Entropy encoding flips this premise on its head:
 
-## Why it matters for a team
+Assign short bit codes (e.g., 2 to 4 bits) to frequently occurring symbols.
 
-* **Writers stay oriented.** They edit the thing they can see, so layout and length problems surface immediately.
-* **Developers stay in control.** The fields available, and their validation, come from the schema you defined, not from whatever an editor types into a freeform box.
-* **Review is honest.** Because edits are real content changes, what you approve is exactly what ships.
+Assign longer bit codes (e.g., 9 to 14 bits) to rare symbols.
 
-Visual editing is only half the story. The fields an editor sees are generated from your content model, which is the subject of the [next post](/blog/content-modeling/).
+Because common characters appear millions of times, the average number of bits per character drops well below 8, compressing the overall file size.
+
+## How the Shannon-Fano Algorithm Works
+
+In 1948, Claude Shannon and Robert Fano introduced one of the earliest statistical prefix-coding algorithms.
+
+The algorithm builds a binary prefix tree using a top-down recursive splitting approach:
+
+```
+ [ All Symbols (Sum = 100) ]
+                                  /       \
+                       Split at ~50       Split at ~50
+                               /             \
+                   '0' [ Group A (52) ]   '1' [ Group B (48) ]
+                         /        \             /        \
+                    '0' [e (30)] '1' [t (22)] '0' [a (28)] '1' [z (20)]
+```
