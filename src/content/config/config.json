@@ -17,6 +17,10 @@
     {
       "title": "About",
       "link": "/about"
+    },
+    {
+      "title": "My Blogs",
+      "link": "/blog"
     }
   ],
   "contactLinks": [
