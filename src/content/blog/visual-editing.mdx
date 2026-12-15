@@ -89,3 +89,13 @@ typedef struct BitWriter {
     uint8_t bits_in_buffer;    // Unwritten bits count (0 to 64)
 } BitWriter;
 ```
+
+When writing a codeword of length $L$:
+
+Left-shift the accumulator by $L$ bits.
+
+Bitwise-OR the new codeword into the lower $L$ bits.
+
+Increment bits\_in\_buffer by $L$.
+
+Whenever bits\_in\_buffer >= 8, extract the top 8 bits, store them in the output buffer, and decrement bits\_in\_buffer by 8.
