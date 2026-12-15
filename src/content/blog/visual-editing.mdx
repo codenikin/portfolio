@@ -57,4 +57,11 @@ Find a split index $k$ such that the sum of frequencies on the left is as close 
 Assign bit 0 to the left group and bit 1 to the right group.
 Recursively split both halves until every group contains a single symbol.
 Generate Prefix Codes: Each symbol receives a unique binary code corresponding to its path from the root.
+
 ```
+
+The Prefix-Free Property
+
+A crucial rule in data compression is that no code can be a prefix of another code.
+
+For example, if 'e' is encoded as 01, no other character can start with 01 (like 011). This guarantees that when the decompressor reads incoming bits sequentially, it can instantaneously and unambiguously decode each character without needing delimiter markers.
