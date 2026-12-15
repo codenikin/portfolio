@@ -56,5 +56,5 @@ Filter & Sort: Collect all symbols with non-zero counts and sort them in descend
 
 Recursive Partitioning:
 
-* Find a split index $k$ such that the sum of frequencies on the left is as close as possible to the sum on the right: $$\left| sum\_{i=\text{start}}^{k} \text{freq}\[i] - sum\_{i=k+1}^{\text{end}} \text{freq}\[i] right| text{ is minimized}$$Assign bit 0 to the left group and bit 1 to the right group.
+* Find a split index $k$ such that the sum of frequencies on the left is as close as possible to the sum on the right $$\left| sum\_{i=\text{start}}^{k} \text{freq}\[i] - sum\_{i=k+1}^{\text{end}} \text{freq}\[i] right| text{ is minimized}$$Assign bit 0 to the left group and bit 1 to the right group.
 * Recursively split both halves until every group contains a single symbol.
