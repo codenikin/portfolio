@@ -47,39 +47,3 @@ The algorithm builds a binary prefix tree using a top-down recursive splitting a
                          /        \             /        \
                     '0' [e (30)] '1' [t (22)] '0' [a (28)] '1' [z (20)]
 ```
-
-The Step-by-Step Algorithm
-
-Count Frequencies: Perform a first pass over the input file to build a histogram of all 256 possible byte values ($0$ to $255$).
-
-Filter & Sort: Collect all symbols with non-zero counts and sort them in descending order of frequency.
-
-Recursive Partitioning:
-
-Find a split index $k$ such that the sum of frequencies on the left is as close as possible to the sum on the right: $$\left| \sum\_{i=\text{start}}^{k} \text{freq}\[i] - \sum\_{i=k+1}^{\text{end}} \text{freq}\[i] \right| \text{ is minimized}$$
-
-Assign bit 0 to the left group and bit 1 to the right group.
-
-Recursively split both halves until every group contains a single symbol.
-
-Generate Prefix Codes: Each symbol receives a unique binary code corresponding to its path from the root.
-
-The Prefix-Free Property
-
-A crucial rule in data compression is that no code can be a prefix of another code.
-
-For example, if 'e' is encoded as 01, no other character can start with 01 (like 011). This guarantees that when the decompressor reads incoming bits sequentially, it can instantaneously and unambiguously decode each character without needing delimiter markers.
-
-The Reality Check: Building Bit-Level I/O
-
-The math of Shannon-Fano is simple on paper. But as soon as you sit down to implement it in C, you run into your first major hardware hurdle:
-
-Computers do not read or write individual bits.
-
-The OS filesystem and CPU architecture work in chunks of bytes (8 bits), words (64 bits), and pages (4 KiB). If symbol 'e' has the 3-bit codeword 101 and symbol 't' has the 5-bit codeword 01100, how do you write 8 bits across arbitrary boundaries?
-
-To solve this, I had to build custom BitWriter and BitReader abstractions.
-
-The BitWriter Architecture
-
-The BitWriter uses a 64-bit integer as a bit accumulator (reservoir). It packs variable-length bits into the accumulator and siphons off completed 8-bit bytes:
