@@ -1,28 +1,135 @@
 ---
+<<<<<<< HEAD
 title: 'Editing your site, right where you see it'
+=======
+title: 'Building a Lossless File Compressor from Scratch in C: My Journey with Shannon-Fano, Bitstreams, and Low-Level Performance'
+>>>>>>> ef81879dac908156ec355484e5a10a61dfc11647
 description: 'How TinaCMS turns the live page into the editing surface, so writers change content in context instead of guessing at fields.'
 pubDate: 2026-02-11T09:00:00.000Z
-heroImage: /blog-placeholder-4.jpg
+heroImage: /shanon.webp
 ---
 
-The gap between a CMS form and the page it produces is where mistakes live. You fill in a "Subtitle" field, hit save, and only then discover it was too long, or landed in the wrong spot, or read awkwardly next to the heading above it. TinaCMS closes that gap by making the page itself the editing surface.
+Like most developers, I’ve used compression tools like gzip, zip, and tar for years without ever really understanding how they work under the hood. You pass a file in, run a command, and out comes a file half the size. It feels like magic.
 
+<<<<<<< HEAD
 # How it works
+=======
+Recently, I decided to pull back the curtain and learn low-level systems programming by building a lossless compression tool from scratch in C
+>>>>>>> ef81879dac908156ec355484e5a10a61dfc11647
 
-When you run the site with the TinaCMS dev server and open `/admin`, TinaCMS mounts a sidebar next to your real pages. Click any connected piece of content and the form for that field opens, with your edits reflected on the page as you type. There is no separate preview to refresh and no mental mapping between a field name and where it shows up.
+The project is called kmprs (available on GitHub).
 
-The connection between a page element and its content is made with a single attribute:
+In this post, I want to share the full journey: how the Shannon-Fano algorithm works, the practical challenges of reading and writing arbitrary bits to disk, how an innocent-looking function call created a 100-million-operation bottleneck, and why building this from zero taught me more about computer architecture than any textbook.
+
+## The Core Idea: What is Entropy Encoding?
+
+In standard ASCII or raw binary data, every single character occupies a fixed size of 8 bits (1 byte).
+
+Whether a byte is the letter 'e' (which appears thousands of times in English prose) or the character '\~' (which might appear once), they both take up 8 bits of disk space
 
 ```astro
-<h1 data-tina-field={tinaField(post, 'title')}>{post.title}</h1>
+'e' -> 01100101 (8 bits)
+'~' -> 01111110 (8 bits)
 ```
 
-That `data-tina-field` is what makes the heading clickable in the editor. You will find it throughout this starter's components, on titles, body copy, hero images, and dates.
+Entropy encoding flips this premise on its head:
 
-## Why it matters for a team
+Assign short bit codes (e.g., 2 to 4 bits) to frequently occurring symbols.
 
+<<<<<<< HEAD
 * **Writers stay oriented.** They edit the thing they can see, so layout and length problems surface immediately.
 * **Developers stay in control.** The fields available, and their validation, come from the schema you defined, not from whatever an editor types into a freeform box.
 * **Review is honest.** Because edits are real content changes, what you approve is exactly what ships.
+=======
+Assign longer bit codes (e.g., 9 to 14 bits) to rare symbols.
+>>>>>>> ef81879dac908156ec355484e5a10a61dfc11647
 
-Visual editing is only half the story. The fields an editor sees are generated from your content model, which is the subject of the [next post](/blog/content-modeling/).
+Because common characters appear millions of times, the average number of bits per character drops well below 8, compressing the overall file size.
+
+## How the Shannon-Fano Algorithm Works
+
+In 1948, Claude Shannon and Robert Fano introduced one of the earliest statistical prefix-coding algorithms.
+
+The algorithm builds a binary prefix tree using a top-down recursive splitting approach:
+
+```
+ [ All Symbols (Sum = 100) ]
+                                  /       \
+                       Split at ~50       Split at ~50
+                               /             \
+                   '0' [ Group A (52) ]   '1' [ Group B (48) ]
+                         /        \             /        \
+                    '0' [e (30)] '1' [t (22)] '0' [a (28)] '1' [z (20)]
+```
+
+```
+The Step-by-Step Algorithm
+Count Frequencies: Perform a first pass over the input file to build a histogram of all 256 possible byte values ($0$ to $255$).
+Filter & Sort: Collect all symbols with non-zero counts and sort them in descending order of frequency.
+Recursive Partitioning:
+Find a split index $k$ such that the sum of frequencies on the left is as close as possible to the sum on the right: $$\left| \sum_{i=\text{start}}^{k} \text{freq}[i] - \sum_{i=k+1}^{\text{end}} \text{freq}[i] \right| \text{ is minimized}$$
+Assign bit 0 to the left group and bit 1 to the right group.
+Recursively split both halves until every group contains a single symbol.
+Generate Prefix Codes: Each symbol receives a unique binary code corresponding to its path from the root.
+
+```
+
+The Prefix-Free Property
+
+A crucial rule in data compression is that no code can be a prefix of another code.
+
+For example, if 'e' is encoded as 01, no other character can start with 01 (like 011). This guarantees that when the decompressor reads incoming bits sequentially, it can instantaneously and unambiguously decode each character without needing delimiter markers.
+
+The Reality Check: Building Bit-Level I/O
+
+The math of Shannon-Fano is simple on paper. But as soon as you sit down to implement it in C, you run into your first major hardware hurdle:
+
+Computers do not read or write individual bits.
+
+The OS filesystem and CPU architecture work in chunks of bytes (8 bits), words (64 bits), and pages (4 KiB). If symbol 'e' has the 3-bit codeword 101 and symbol 't' has the 5-bit codeword 01100, how do you write 8 bits across arbitrary boundaries?
+
+To solve this, I had to build custom BitWriter and BitReader abstractions.
+
+The BitWriter Architecture
+
+The BitWriter uses a 64-bit integer as a bit accumulator (reservoir). It packs variable-length bits into the accumulator and siphons off completed 8-bit byte
+
+```
+typedef struct BitWriter {
+    FILE *out;
+    uint8_t buffer[4096];     // 4 KiB block buffer
+    size_t buffer_pos;         // Cursor in buffer
+    uint64_t accumulator;      // 64-bit temporary bit reservoir
+    uint8_t bits_in_buffer;    // Unwritten bits count (0 to 64)
+} BitWriter;
+```
+
+When writing a codeword of length $L$:
+
+Left-shift the accumulator by $L$ bits.
+
+Bitwise-OR the new codeword into the lower $L$ bits.
+
+Increment bits\_in\_buffer by $L$.
+
+Whenever bits\_in\_buffer >= 8, extract the top 8 bits, store them in the output buffer, and decrement bits\_in\_buffer by 8.
+
+```
+static inline void bit_writer_write(BitWriter *bw, uint32_t code, uint8_t length) {
+    uint64_t mask = (length == 32U) ? 0xFFFFFFFFULL : ((1ULL << length) - 1ULL);
+    bw->accumulator = (bw->accumulator << length) | ((uint64_t)code & mask);
+    bw->bits_in_buffer += length;
+
+    while (bw->bits_in_buffer >= 8U) {
+        bw->bits_in_buffer -= 8U;
+        uint8_t byte = (uint8_t)((bw->accumulator >> bw->bits_in_buffer) & 0xFFU);
+        bw->buffer[bw->buffer_pos++] = byte;
+        if (bw->buffer_pos == 4096) {
+            fwrite(bw->buffer, 1, 4096, bw->out);
+            bw->buffer_pos = 0;
+        }
+    }
+}
+```
+
+[More Details](https://github.com/shadowmkj/kmprs)
