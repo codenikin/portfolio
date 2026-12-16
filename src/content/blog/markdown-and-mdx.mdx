@@ -1,15 +1,34 @@
 ---
-title: Writing with Markdown and MDX in TinaCMS
-description: How the TinaCMS rich-text editor maps to the Markdown and MDX it saves, with a tour of the formatting you can use in a post body.
-pubDate: 2026-05-06T09:00:00.000Z
-heroImage: /blog-placeholder-1.jpg
+title: 'Building a Lossless File Compressor from Scratch in C: My Journey with Shannon-Fano, Bitstreams, and Low-Level Performance'
+description: 'How the TinaCMS rich-text editor maps to the Markdown and MDX it saves, with a tour of the formatting you can use in a post body.'
+pubDate: 2026-12-15T09:00:00.000Z
+heroImage: /shanon.webp
 ---
 
-When you edit a post body in TinaCMS, you are using a rich-text editor: headings, lists, links, and quotes all behave the way they would in any document tool. Behind the scenes, TinaCMS saves that body as Markdown (or MDX) in the file, so what you write stays portable and readable outside the CMS. This post doubles as a reference for the formatting that body supports and a demo of how it renders on this site.
+Like most developers, I’ve used compression tools like gzip, zip, and tar for years without ever really understanding how they work under the hood. You pass a file in, run a command, and out comes a file half the size. It feels like magic.
 
-## Headings
+Recently, I decided to pull back the curtain and learn low-level systems programming by building a lossless compression tool from scratch in C
 
-The body supports six levels of heading, from `<h1>` down to `<h6>`. Use them to give long posts a real structure that readers and search engines can follow.
+The project is called kmprs (available on GitHub).
+
+In this post, I want to share the full journey: how the Shannon-Fano algorithm works, the practical challenges of reading and writing arbitrary bits to disk, how an innocent-looking function call created a 100-million-operation bottleneck, and why building this from zero taught me more about computer architecture than any textbook.
+
+The Core Idea: What is Entropy Encoding?
+
+In standard ASCII or raw binary data, every single character occupies a fixed size of 8 bits (1 byte).
+
+Whether a byte is the letter 'e' (which appears thousands of times in English prose) or the character '\~' (which might appear once), they both take up 8 bits of disk space:
+
+**The Core Idea: What is Entropy Encoding?**
+
+In standard ASCII or raw binary data, every single character occupies a fixed size of 8 bits (1 byte).
+
+```
+'e' -> 01100101 (8 bits)
+'~' -> 01111110 (8 bits)
+```
+
+Whether a byte is the letter 'e' (which appears thousands of times in English prose) or the character '\~' (which might appear once), they both take up 8 bits of disk space
 
 # H1
 
@@ -50,18 +69,18 @@ Ordered lists are good for steps:
 
 Unordered lists are good for sets of related points:
 
-- Markdown for portability
-- A rich-text editor for comfort
-- Git for history
+* Markdown for portability
+* A rich-text editor for comfort
+* Git for history
 
 Lists can nest when the structure calls for it:
 
-- Content types
-  - Posts
-  - Pages
-- Assets
-  - Images
-  - Documents
+* Content types
+  * Posts
+  * Pages
+* Assets
+  * Images
+  * Documents
 
 ## Code blocks
 

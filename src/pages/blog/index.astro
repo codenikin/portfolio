@@ -21,7 +21,7 @@ const config = (await getConfig()).data?.config ?? null;
 							<img width={720} height={360} src={post.heroImage} alt={post.title ?? ''} class="aspect-video w-full object-cover" />
 						)}
 						<div class="p-6">
-							<h2 class="font-semibold group-hover:underline">{post.title}</h2>
+							<h2 class="line-clamp-1 font-semibold text-2xl group-hover:underline">{post.title}</h2>
 							{post.pubDate && (
 								<p class="mt-1 text-sm text-muted-foreground">
 									<FormattedDate date={new Date(post.pubDate)} />

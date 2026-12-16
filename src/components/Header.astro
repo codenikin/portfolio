@@ -1,4 +1,3 @@
-
 ---
 import { Icon } from 'astro-icon/components'
 import { tinaField } from '@tinacms/astro/tina-field'
@@ -7,13 +6,10 @@ import type { CmsConfig } from '../lib/data'
 interface Props {
   config?: CmsConfig | null
 }
-
 const { config } = Astro.props
-
 const nav = (config?.nav ?? []).filter(
   (item) => item !== null
 )
-
 const getIcon = (title: string) => {
   const value = title.toLowerCase()
 
@@ -43,9 +39,7 @@ const getIcon = (title: string) => {
           <span class="nav-icon">
             <Icon name={getIcon(item.title)} />
           </span>
-
           <span class="nav-label">{item.title}</span>
-
           <span class="nav-indicator"></span>
         </a>
       ))}

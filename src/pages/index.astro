@@ -5,17 +5,26 @@ import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import PageBody from '../components/islands/PageBody.astro';
 import { getConfig, getPage } from '../lib/data';
 import { islands } from '../lib/islands';
+import { buildHomePageSchema } from '../lib/seo'
 
 const slug = 'home';
 const page = await getPage(slug);
 const data = page.data?.page;
 if (!data) return new Response('Not Found', { status: 404 });
 const config = (await getConfig()).data?.config ?? null;
+const structuredData = JSON.stringify(
+  buildHomePageSchema({
+    url: Astro.url.href,
+  })
+);
+ 
+
 ---
 
 <Base
 	title={data.seoTitle || config?.seo?.title || 'TinaCMS + Astro'}
 	description={config?.seo?.description ?? 'Welcome to my website!'}
+	structuredData={structuredData}
 >
 	<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
 		<PageBody data={data} />
